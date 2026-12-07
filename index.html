@@ -3,115 +3,621 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8fafc">
 <title>Nibedita Mahanta | Developer Portfolio</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:linear-gradient(135deg,#e0f7ff,#f3e8ff,#ffe9f0,#fff7cc);min-height:100vh;color:#1e2a4a;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-.top{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:14px 16px;text-align:center}
-.logo{font-size:28px;font-weight:900}.logo span{color:#7c5cff}
-.hint{text-align:center;font-size:13px;color:#666;font-weight:700;margin:12px 0}
-.hint span{background:#fff;padding:7px 15px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
-.deck{position:relative;width:94%;max-width:440px;height:580px;margin:10px auto 16px;perspective:1000px}
-.card{position:absolute;inset:0;background:#fff;border-radius:28px;padding:24px 20px;box-shadow:0 20px 45px rgba(0,0,0,.18);overflow-y:auto;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s;touch-action:pan-y;cursor:grab;user-select:none}
-.card.dragging{transition:none;cursor:grabbing}
-.card h1{font-size:34px;line-height:1.1}.card h1 span{background:linear-gradient(90deg,#7c5cff,#ff5c8a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.card h2{font-size:26px;margin-bottom:10px}.card h2 span{color:#7c5cff}
-.card p{color:#666;line-height:1.6;font-size:14.5px;margin:8px 0}
-.eyebrow{color:#ff5c8a;font-weight:800;letter-spacing:2px;font-size:11px}
-.btn{display:inline-block;padding:12px 20px;border-radius:50px;font-weight:800;font-size:13px;margin:10px 6px 0 0}
-.primary{background:#1e2a4a;color:#fff}.secondary{background:#fff;border:2px solid #1e2a4a}
-.pill{display:inline-block;padding:9px 16px;border-radius:50px;font-weight:700;font-size:13px;margin:4px}
-.g{background:#d9f7e8}.p{background:#efe6ff}.r{background:#ffe0e8}.y{background:#fff3c4}.b{background:#dbeaff}
-.bubble{padding:15px;border-radius:25px;margin:10px 0;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.08)}
-.bubble b{display:block;font-size:14px}.bubble span{font-size:12.5px;color:#444}
-/* EDUCATION PILLS - BUBBLE WALA */
-.edu-bubble-box{background:linear-gradient(180deg,#e8f8ff,#fdf0ff);border-radius:20px;padding:14px 10px;display:flex;flex-direction:column;gap:12px;align-items:center}
-.edu-bubble{width:100%;padding:16px 14px;border-radius:50px;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.1);text-align:center;animation:bubbleFloat 4s ease-in-out infinite;transition:transform .35s}
-.edu-bubble:nth-child(1){background:#8fd9b5;transform:rotate(-2deg)}
-.edu-bubble:nth-child(2){background:#d3b8ff;transform:rotate(1.5deg);animation-delay:.6s}
-.edu-bubble:nth-child(3){background:#ffb3b3;transform:rotate(-1.5deg);animation-delay:1.1s}
-.edu-bubble:nth-child(4){background:#ffe27a;transform:rotate(1deg);animation-delay:1.6s}
-.edu-bubble b{display:block;font-size:14px;color:#1e2a4a}
-.edu-bubble span{font-size:12.5px;color:#333}
-.edu-bubble small{font-size:11px;font-weight:800;background:rgba(255,255,255,.75);padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:5px}
-@keyframes bubbleFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
-.edu-bubble.pop{animation:none!important;transform:scale(1.06) translateY(-14px)!important}
-.vida-box{background:linear-gradient(135deg,#7c5cff,#ff5c8a);padding:18px;border-radius:20px;color:#fff}.vida-box p{color:#fff}
-.chat{background:#fff;border-radius:16px;padding:12px;color:#333;margin-top:12px}
-.msg{padding:10px 13px;border-radius:14px;margin:7px 0;font-size:13px;max-width:90%}.bot{background:#f0efff}.user{background:#1e2a4a;color:#fff;margin-left:auto}
-input{flex:1;padding:11px;border:1px solid #ddd;border-radius:30px;outline:none}
-.send{background:#1e2a4a;color:#fff;border:none;padding:11px 18px;border-radius:30px;font-weight:800}
-.controls{display:flex;justify-content:center;gap:12px;margin-bottom:14px}
-.controls button{width:58px;height:58px;border-radius:50%;border:none;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.15);cursor:pointer;background:#fff}
-.controls button:first-child{background:#1e2a4a;color:#fff}
-.dots{text-align:center;margin-bottom:12px}.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin:0 3px}.dots i.on{background:#7c5cff;width:22px;border-radius:10px}
-.nav{max-width:440px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 10px 20px}.nav button{padding:9px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;font-weight:700;font-size:12px;cursor:pointer}.nav button.on{background:#1e2a4a;color:#fff}
-footer{text-align:center;padding:16px;font-size:12px;color:#666}
+:root {
+  --bg:#f8fafc;
+  --surface:#ffffff;
+  --text:#172033;
+  --muted:#64748b;
+  --accent:#7657d5;
+  --accent-light:#eee9ff;
+  --border:#e7eaf0;
+  --success:#16865b;
+  --danger:#c24141;
+  --shadow:0 12px 35px rgba(30,41,59,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.65;
+}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(1100px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--border)
+}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:1.15rem;font-weight:800;letter-spacing:-.5px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:21px;align-items:center;flex-wrap:wrap}
+.nav-links a{font-size:.88rem;color:#475569;font-weight:600}
+.nav-links a:hover{color:var(--accent)}
+.menu-btn{display:none;border:0;background:var(--accent-light);padding:8px 12px;border-radius:9px}
+section{padding:78px 0}
+.hero{padding:92px 0 75px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:45px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.9rem;letter-spacing:1px;text-transform:uppercase}
+h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.08;letter-spacing:-2px;margin:15px 0}
+.gradient-text{background:linear-gradient(100deg,#7657d5,#c078b9);background-clip:text;color:transparent}
+.hero p,.section-intro{color:var(--muted);max-width:650px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--border);border-radius:10px;padding:11px 19px;
+  font-weight:700;font-size:.92rem;background:#fff;color:var(--text);
+  transition:.2s;
+}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.hero-note{margin-top:22px;font-size:.9rem;color:var(--muted)}
+.hero-art{
+  min-height:300px;border-radius:28px;background:linear-gradient(145deg,#eee9ff,#f7eefa,#e7f2ff);
+  position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.hero-art:before,.hero-art:after{
+  content:"";position:absolute;border-radius:50%;border:1px solid rgba(118,87,213,.18)
+}
+.hero-art:before{width:260px;height:260px}
+.hero-art:after{width:200px;height:200px}
+.hero-initial{
+  width:135px;height:135px;border-radius:35px;background:#fff;
+  box-shadow:0 20px 55px rgba(83,62,143,.15);
+  display:grid;place-items:center;font-size:4rem;font-weight:800;color:var(--accent);
+  transform:rotate(-5deg);z-index:1
+}
+.floating-pill{
+  position:absolute;background:rgba(255,255,255,.9);padding:9px 14px;
+  border-radius:30px;font-size:.82rem;font-weight:700;box-shadow:var(--shadow);
+  animation:float 5s ease-in-out infinite
+}
+.pill-one{top:15%;left:8%}
+.pill-two{right:8%;top:23%;animation-delay:1s}
+.pill-three{bottom:15%;left:14%;animation-delay:2s}
+.pill-four{bottom:18%;right:10%;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading h2{font-size:2rem;letter-spacing:-.7px;margin-bottom:9px}
+.section-heading p{color:var(--muted)}
+.about-card,.project-card,.form-card,.vida-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:28px;box-shadow:var(--shadow)
+}
+.about-card p{color:#526075}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.skill-card{
+  background:#fff;border:1px solid var(--border);border-radius:14px;
+  padding:19px;text-align:center;font-weight:700;transition:.2s
+}
+.skill-card:hover{transform:translateY(-4px);border-color:#c9baf7}
+.skill-card small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.timeline{max-width:760px;margin:auto;position:relative}
+.timeline:before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:#ddd4f8}
+.edu-item{position:relative;padding:0 0 28px 42px}
+.edu-item:before{
+  content:"";position:absolute;left:5px;top:7px;width:16px;height:16px;
+  border-radius:50%;background:var(--accent);border:3px solid #eee9ff
+}
+.edu-item h3{font-size:1.05rem}
+.edu-item p{color:var(--muted);font-size:.93rem}
+.edu-year{color:var(--accent);font-weight:700;font-size:.85rem}
+.project-card{max-width:850px;margin:auto}
+.project-top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.project-top h3{font-size:1.25rem}
+.status{background:#fff5dc;color:#936400;border-radius:20px;padding:5px 11px;font-size:.78rem;font-weight:700;height:max-content}
+.project-card p{color:var(--muted);margin:14px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.tag{background:#f1effb;color:#5944a3;padding:6px 11px;border-radius:20px;font-size:.8rem;font-weight:600}
+.vida-card{max-width:760px;margin:auto;padding:0;overflow:hidden}
+.vida-header{padding:19px 22px;background:#f4f0ff;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.vida-title{font-weight:800}
+.online-status{font-size:.8rem;color:var(--muted)}
+.status-dot{display:inline-block;width:8px;height:8px;background:#d59b36;border-radius:50%;margin-right:6px}
+.status-dot.online{background:#16a36a}
+.chat-messages{height:330px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:13px;background:#fcfcfe}
+.message{max-width:85%;padding:11px 14px;border-radius:14px;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.bot{align-self:flex-start;background:#f0edfa}
+.message.user{align-self:flex-end;background:var(--accent);color:#fff}
+.chat-controls{display:flex;gap:9px;padding:15px;border-top:1px solid var(--border)}
+.chat-controls input{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;padding:12px;outline:none}
+.chat-controls input:focus,.form-card input:focus,.form-card textarea:focus{border-color:var(--accent)}
+.chat-controls button{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:0 18px;font-weight:700}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-card h3{margin-bottom:7px}
+.form-card>p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.form-card form{display:flex;flex-direction:column;gap:12px}
+.form-card input,.form-card textarea{
+  width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;
+  outline:none;background:#fff;color:var(--text)
+}
+.form-card textarea{min-height:115px;resize:vertical}
+.form-card button{border:0;background:var(--accent);color:#fff;border-radius:9px;padding:12px;font-weight:700}
+.form-message{font-size:.88rem;min-height:22px;color:var(--muted)}
+.form-message.success{color:var(--success)}
+.form-message.error{color:var(--danger)}
+.contact-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+footer{text-align:center;padding:28px 0;color:var(--muted);font-size:.88rem;border-top:1px solid var(--border)}
+footer a{color:var(--accent);font-weight:700}
+@media(max-width:800px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{min-height:260px}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 5%;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+}
+@media(max-width:600px){
+  section{padding:60px 0}
+  .hero{padding:65px 0 55px}
+  .form-grid{grid-template-columns:1fr}
+  .about-card,.project-card,.form-card{padding:21px}
+  .chat-messages{height:300px}
+}
 </style>
 </head>
+
 <body>
-<div class="top"><div class="logo">NM<span>.</span> Nibedita Mahanta</div></div>
-<p class="hint"><span>👈 Swipe karo - taash ke patte jaisa 👉</span></p>
+<header>
+  <nav class="container">
+    <a class="logo" href="#home">Nibedita<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#projects">Projects</a>
+      <a href="#vida">Vida AI</a>
+      <a href="#contact">Contact</a>
+      <a href="#private-access">Private Access</a>
+    </div>
+  </nav>
+</header>
 
-<div class="deck" id="deck">
-<!-- 1 HOME -->
-<div class="card"><p class="eyebrow">WELCOME TO MY PORTFOLIO</p><h1>Hi, I'm <span>Nibedita Mahanta</span></h1><p style="font-weight:700;color:#333;font-size:16px">Computer Applications Graduate • MCA</p><p>I enjoy building software applications, exploring new technologies and learning how technology solves real-world problems.</p><div><span class="pill g">Java • Python</span><span class="pill p">Spring Boot</span><span class="pill r">React</span><span class="pill y">MySQL</span><span class="pill b">Docker</span></div><a class="btn primary" href="#" onclick="goTo(4);return false">Explore My Work →</a><a class="btn secondary" href="#" onclick="goTo(6);return false">Contact Me</a><p>📍 Bhubaneswar, Odisha, India</p></div>
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Welcome to my portfolio</div>
+      <h1>Hi, I'm <span class="gradient-text">Nibedita Mahanta</span></h1>
+      <h2 style="font-size:1.25rem;font-weight:650;margin-bottom:13px">Computer Applications Graduate</h2>
+      <p>
+        I enjoy learning new technologies and building practical software projects.
+        My interests include Java development, databases, backend systems and creating
+        useful digital experiences.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#projects">Explore Projects</a>
+        <a class="btn" href="#contact">Contact Me</a>
+      </div>
+      <div class="hero-note">Based in Bhubaneswar, Odisha, India</div>
+    </div>
+    <div class="hero-art" aria-label="Portfolio decorative illustration">
+      <div class="hero-initial">N</div>
+      <span class="floating-pill pill-one">Java</span>
+      <span class="floating-pill pill-two">SQL</span>
+      <span class="floating-pill pill-three">Spring Boot</span>
+      <span class="floating-pill pill-four">Problem Solving</span>
+    </div>
+  </div>
+</section>
 
-<!-- 2 ABOUT -->
-<div class="card"><p class="eyebrow">GET TO KNOW ME</p><h2>About <span>Me</span></h2><p>I am an MCA graduate with an interest in software development and modern technology.</p><p>I have been working with Java, Spring Boot, React and MySQL while developing practical application projects.</p><p>I believe in continuous learning, problem-solving and improving my technical skills through hands-on experience.</p><p style="background:#fff7cc;padding:12px;border-radius:16px">💡 <b>Mera mantra:</b> Roz thoda-thoda seekho, roz thoda better bano.</p></div>
+<section id="about">
+  <div class="container">
+    <div class="section-heading"><h2>About Me</h2><p>A little introduction</p></div>
+    <div class="about-card">
+      <p>
+        I have completed my Master of Computer Applications and hold a Bachelor
+        of Computer Applications degree. I have a technical foundation in Java,
+        SQL, Python and web technologies. I enjoy understanding how applications
+        work, solving problems and continuously improving my development skills.
+        I am looking forward to opportunities where I can learn, contribute and
+        grow as a technology professional.
+      </p>
+    </div>
+  </div>
+</section>
 
-<!-- 3 SKILLS -->
-<div class="card"><p class="eyebrow">WHAT I WORK WITH</p><h2>Technical <span>Skills</span></h2><div class="bubble g"><b>Programming</b><span>Java, Python</span></div><div class="bubble p"><b>Backend</b><span>Spring Boot, REST APIs</span></div><div class="bubble r"><b>Frontend</b><span>HTML, CSS, JavaScript, React</span></div><div class="bubble b"><b>Database</b><span>MySQL, SQL</span></div><div class="bubble y"><b>Tools</b><span>Git, GitHub, Docker</span></div></div>
+<section id="skills">
+  <div class="container">
+    <div class="section-heading"><h2>Technical Skills</h2><p>Technologies and tools I have been learning</p></div>
+    <div class="skills-grid">
+      <div class="skill-card">Java<small>Programming</small></div>
+      <div class="skill-card">Python<small>Programming basics</small></div>
+      <div class="skill-card">Spring Boot<small>Backend development</small></div>
+      <div class="skill-card">REST APIs<small>API integration</small></div>
+      <div class="skill-card">MySQL<small>Database</small></div>
+      <div class="skill-card">SQL<small>Queries and data</small></div>
+      <div class="skill-card">HTML & CSS<small>Frontend</small></div>
+      <div class="skill-card">JavaScript<small>Frontend basics</small></div>
+      <div class="skill-card">React<small>Frontend framework</small></div>
+      <div class="skill-card">Git & GitHub<small>Version control</small></div>
+      <div class="skill-card">Docker<small>Container basics</small></div>
+      <div class="skill-card">Networking<small>TCP/IP fundamentals</small></div>
+    </div>
+  </div>
+</section>
 
-<!-- 4 EDUCATION - PILLS BUBBLE WALA -->
-<div class="card"><p class="eyebrow">MY ACADEMIC JOURNEY</p><h2>Education</h2><p>👆 Bubble ko touch karo - wo uchlegi!</p><div class="edu-bubble-box">
-<div class="edu-bubble"><small>2024 – 2026</small><b>Master of Computer Applications (MCA)</b><span>Sikkim Manipal University • CGPA: 8.825 / 10</span></div>
-<div class="edu-bubble"><small>2019 – 2022</small><b>Bachelor of Computer Applications (BCA)</b><span>Utkal University • CGPA: 7.62 / 10</span></div>
-<div class="edu-bubble"><small>2017 – 2019</small><b>Higher Secondary – Science</b><span>Prakruti Science College • CHSE Odisha</span></div>
-<div class="edu-bubble"><small>2017</small><b>Secondary Education</b><span>Chhatenpali Gram Panchayat High School • BSE Odisha</span></div>
-</div><p style="text-align:center">✨ Tap any bubble ✨</p></div>
+<section id="education">
+  <div class="container">
+    <div class="section-heading"><h2>Education</h2><p>My academic journey</p></div>
+    <div class="timeline">
+      <div class="edu-item">
+        <div class="edu-year">2024 – 2026</div>
+        <h3>Master of Computer Applications (MCA)</h3>
+        <p>Sikkim Manipal University</p>
+        <p>CGPA: 8.825 / 10</p>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2019 – 2022</div>
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>Utkal University</p>
+        <p>CGPA: 7.62 / 10</p>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2017 – 2019</div>
+        <h3>Higher Secondary</h3>
+        <p>Prakruti Science College</p>
+        <p>CHSE Odisha</p>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2017</div>
+        <h3>Secondary Education</h3>
+        <p>Chhatenpali Gram Panchayat High School</p>
+        <p>BSE Odisha</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<!-- 5 PROJECTS -->
-<div class="card"><p class="eyebrow">WHAT I'M BUILDING</p><h2>Featured <span>Project</span></h2><span class="pill y">In Development</span><h3 style="margin:10px 0">AI-Powered Designer Fashion E-Commerce Platform</h3><p>A full-stack application to connect customers with fashion designers and support product and order management.</p><p>✨ Product & order management<br>✨ Designer verification<br>✨ AI-assisted insights<br>✨ Festival demand analysis<br>✨ Sales analysis</p><p><b>Tech:</b> Java, Spring Boot, React, MySQL, Docker</p></div>
+<section id="projects">
+  <div class="container">
+    <div class="section-heading"><h2>Projects</h2><p>Practical work and learning in progress</p></div>
+    <article class="project-card">
+      <div class="project-top">
+        <h3>AI-Powered Designer Fashion E-Commerce Platform</h3>
+        <span class="status">In Development</span>
+      </div>
+      <p>
+        A full-stack project concept focused on designer fashion product management
+        and e-commerce workflows. The project explores product and order management,
+        designer verification, and business insights such as festival demand and
+        sales performance. Some features are still under development.
+      </p>
+      <div class="tags">
+        <span class="tag">Java</span><span class="tag">Spring Boot</span>
+        <span class="tag">React</span><span class="tag">MySQL</span>
+        <span class="tag">Docker</span>
+      </div>
+    </article>
+  </div>
+</section>
 
-<!-- 6 VIDA -->
-<div class="card"><div class="vida-box"><p class="eyebrow" style="color:#ffe27a">YOUR PORTFOLIO COMPANION</p><h2 style="color:#fff">Meet Vida 💜</h2><p>Hi! I'm Vida, Nibedita's AI buddy. Ask me about her education, skills and projects.</p><button id="vida-greet" class="btn secondary" style="border:none">Say Hello 👋</button><div class="chat"><div id="vida-messages"><div class="msg bot">Hi! I'm Vida. How can I help you learn about Nibedita?</div></div><form id="vida-chat-form" style="display:flex;gap:6px;margin-top:10px"><input id="vida-input" placeholder="Ask Vida..."><button class="send" type="submit">Send</button></form></div></div></div>
+<section id="vida">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Meet Vida AI</h2>
+      <p>My portfolio assistant</p>
+    </div>
+    <div class="vida-card">
+      <div class="vida-header">
+        <div>
+          <div class="vida-title">Vida · AI Buddy</div>
+          <div class="online-status"><span class="status-dot" id="vidaDot"></span><span id="vidaStatus">Checking connection...</span></div>
+        </div>
+        <span aria-hidden="true">✦</span>
+      </div>
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <div class="message bot">Hi! I'm Vida, Nibedita's AI buddy. Welcome to her portfolio! How can I help you?</div>
+      </div>
+      <form class="chat-controls" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Ask me something..." autocomplete="off" aria-label="Message Vida" required>
+        <button type="submit" id="sendBtn">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
 
-<!-- 7 CONTACT -->
-<div class="card"><p class="eyebrow">LET'S CONNECT</p><h2>Contact <span>Me</span></h2><p>I'm open to learning opportunities, professional connections and entry-level career opportunities.</p><a class="btn primary" href="https://www.linkedin.com/in/nibedita-mahanta/" target="_blank">LinkedIn ↗</a><a class="btn secondary" href="https://github.com/Nibedita789" target="_blank">GitHub ↗</a><p style="margin-top:18px;background:#f0efff;padding:14px;border-radius:16px">Thanks for swiping till here! 💜<br>Tu meri story ka last card hai.</p></div>
-</div>
+<section id="contact">
+  <div class="container">
+    <div class="section-heading"><h2>Get in Touch</h2><p>Have an opportunity or a question? Send me a message.</p></div>
+    <div class="form-grid">
+      <div class="form-card">
+        <h3>Contact Me</h3>
+        <p>Your message will be submitted through the portfolio backend.</p>
+        <form id="contactForm">
+          <input name="name" placeholder="Your name" required maxlength="100">
+          <input name="email" type="email" placeholder="Your email address" required maxlength="150">
+          <textarea name="message" placeholder="Write your message..." required maxlength="3000"></textarea>
+          <button type="submit">Submit Message</button>
+          <div class="form-message" id="contactMessage" role="status"></div>
+        </form>
+      </div>
+      <div class="form-card">
+        <h3>Connect with Me</h3>
+        <p>You can also find me through these professional profiles.</p>
+        <div class="contact-links">
+          <a class="btn" href="https://www.linkedin.com/in/nibedita-mahanta/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="https://github.com/Nibedita789" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="dots" id="dots"></div>
-<div class="controls"><button onclick="prevCard()">←</button><button onclick="nextCard()">→</button></div>
-<div class="nav" id="navBtns"></div>
-<footer>© 2026 Nibedita Mahanta • Swipe Deck Portfolio • Made with 💜</footer>
+<section id="private-access">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Private Access Request</h2>
+      <p>Request access to private portfolio information or materials.</p>
+    </div>
+    <div class="form-card" style="max-width:700px;margin:auto">
+      <h3>Request Private Access</h3>
+      <p>Enter your details and explain why you need access. Your request will be reviewed by the portfolio owner.</p>
+      <form id="accessForm">
+        <input name="name" placeholder="Your full name" required maxlength="100">
+        <input name="email" type="email" placeholder="Your email address" required maxlength="150">
+        <input name="linkedInUrl" type="url" placeholder="LinkedIn profile URL (optional)">
+        <textarea name="reason" placeholder="Why would you like private access?" required maxlength="1000"></textarea>
+        <button type="submit">Submit Access Request</button>
+        <div class="form-message" id="accessMessage" role="status"></div>
+      </form>
+    </div>
+
+    <div class="form-card" style="max-width:700px;margin:22px auto 0">
+      <h3>Register Your Visit</h3>
+      <p>Registration is optional. You can register your visit using your details.</p>
+      <form id="visitorForm">
+        <input name="name" placeholder="Your full name" required maxlength="100">
+        <input name="email" type="email" placeholder="Your email address" required maxlength="150">
+        <input name="linkedInUrl" type="url" placeholder="LinkedIn profile URL (optional)">
+        <button type="submit">Register Visit</button>
+        <div class="form-message" id="visitorMessage" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Nibedita Mahanta · Built with care
+  </div>
+</footer>
 
 <script>
-let deck=document.getElementById("deck"), cards=[...deck.children], current=0;
-let nav=document.getElementById("navBtns"), dots=document.getElementById("dots");
-let names=["Home","About","Skills","Education","Projects","Vida AI","Contact"];
-names.forEach((n,i)=>{let b=document.createElement("button");b.textContent=n;b.onclick=()=>goTo(i);nav.appendChild(b);let d=document.createElement("i");dots.appendChild(d);});
-function update(){cards.forEach((c,i)=>{let diff=i-current;if(diff<0)diff+=cards.length;if(diff===0){c.style.zIndex=7;c.style.transform="";c.style.opacity=1}else if(diff===1){c.style.zIndex=6;c.style.transform="scale(.95) translateY(14px)";c.style.opacity=.8}else if(diff===2){c.style.zIndex=5;c.style.transform="scale(.90) translateY(28px)";c.style.opacity=.5}else{c.style.zIndex=1;c.style.transform="scale(.85) translateY(40px)";c.style.opacity=0}});[...nav.children].forEach((b,i)=>b.classList.toggle("on",i===current));[...dots.children].forEach((d,i)=>d.classList.toggle("on",i===current));}
-function nextCard(){current=(current+1)%cards.length;update();}
-function prevCard(){current=(current-1+cards.length)%cards.length;update();}
-function goTo(i){current=i;update();}
-update();
-let startX=0, curX=0, dragging=false;
-let topCard=()=>cards[current];
-deck.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;dragging=true;topCard().classList.add("dragging");},{passive:true});
-deck.addEventListener("touchmove",e=>{if(!dragging)return;curX=e.touches[0].clientX-startX;let c=topCard();c.style.transform=`translateX(${curX}px) rotate(${curX/15}deg)`;c.style.opacity=1-Math.abs(curX)/400;},{passive:true});
-deck.addEventListener("touchend",()=>{if(!dragging)return;dragging=false;let c=topCard();c.classList.remove("dragging");if(Math.abs(curX)>90){if(curX<0)nextCard();else prevCard();}c.style.transform="";c.style.opacity="";curX=0;});
-deck.addEventListener("mousedown",e=>{startX=e.clientX;dragging=true;topCard().classList.add("dragging");});
-window.addEventListener("mousemove",e=>{if(!dragging)return;curX=e.clientX-startX;let c=topCard();c.style.transform=`translateX(${curX}px) rotate(${curX/15}deg)`;});
-window.addEventListener("mouseup",()=>{if(!dragging)return;dragging=false;let c=topCard();c.classList.remove("dragging");if(Math.abs(curX)>90){if(curX<0)nextCard();else prevCard();}c.style.transform="";curX=0;});
-// EDUCATION BUBBLE TOUCH - PILLS WALA
-const bubbles=document.querySelectorAll(".edu-bubble");
-bubbles.forEach((b)=>{function bounce(e){if(e)e.stopPropagation();b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");bubbles.forEach(o=>{if(o!==b){o.style.transform=`translateY(${Math.random()*12-6}px) rotate(${(Math.random()*6-3)}deg)`;setTimeout(()=>{o.style.transform="";},500);}});setTimeout(()=>{b.classList.remove("pop");},600);}b.addEventListener("click",bounce);b.addEventListener("touchstart",bounce,{passive:true});});
-// VIDA
-const g=document.getElementById("vida-greet");if(g){g.addEventListener("click",()=>{const t="Hi! I'm Vida, Nibedita's AI buddy. Welcome!";if("speechSynthesis" in window){speechSynthesis.cancel();let s=new SpeechSynthesisUtterance(t);s.lang="en-IN";speechSynthesis.speak(s);}else alert(t);});}
-const form=document.getElementById("vida-chat-form"),msgs=document.getElementById("vida-messages"),inp=document.getElementById("vida-input");
-if(form){form.addEventListener("submit",e=>{e.preventDefault();let v=inp.value.trim();if(!v)return;let d=document.createElement("div");d.className="msg user";d.textContent=v;msgs.appendChild(d);inp.value="";setTimeout(()=>{let b=document.createElement("div");b.className="msg bot";b.textContent="Backend abhi setup ho raha hai, please Contact section dekh lo!";msgs.appendChild(b);},600);});}
+/* Backend base URL */
+const API_BASE = "https://improved-space-potato-vxj4rvq94rxcxjxq-8080.app.github.dev";
+
+const API = {
+  health: `${API_BASE}/api/vida/health`,
+  chat: `${API_BASE}/api/vida/chat`,
+  visitors: `${API_BASE}/api/visitors`,
+  contact: `${API_BASE}/api/contact`,
+  access: `${API_BASE}/api/access-requests`
+};
+
+const $ = (id) => document.getElementById(id);
+
+$("menuBtn").addEventListener("click", () => {
+  $("navLinks").classList.toggle("open");
+});
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => $("navLinks").classList.remove("open"));
+});
+
+function showMessage(elementId, message, type = "") {
+  const el = $(elementId);
+  el.textContent = message;
+  el.className = "form-message" + (type ? " " + type : "");
+}
+
+async function readResponse(response) {
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) {
+    return await response.json();
+  }
+  return await response.text();
+}
+
+/* Backend connection check */
+async function checkVidaHealth() {
+  try {
+    const response = await fetch(API.health, { method: "GET" });
+    if (!response.ok) throw new Error("Backend returned " + response.status);
+    $("vidaStatus").textContent = "Backend connected";
+    $("vidaDot").classList.add("online");
+  } catch (error) {
+    $("vidaStatus").textContent = "Backend connection unavailable";
+    $("vidaDot").classList.remove("online");
+  }
+}
+checkVidaHealth();
+
+/* Vida AI chat */
+let vidaSessionId = localStorage.getItem("vidaSessionId") || null;
+
+function addChatMessage(message, sender) {
+  const bubble = document.createElement("div");
+  bubble.className = "message " + sender;
+  bubble.textContent = message;
+  $("chatMessages").appendChild(bubble);
+  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+  return bubble;
+}
+
+$("chatForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const input = $("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  addChatMessage(text, "user");
+  input.value = "";
+  $("sendBtn").disabled = true;
+  $("sendBtn").textContent = "...";
+  const typing = addChatMessage("Vida is thinking...", "bot");
+
+  try {
+    const response = await fetch(API.chat, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sessionId: vidaSessionId,
+        message: text
+      })
+    });
+
+    const data = await readResponse(response);
+    if (!response.ok) {
+      throw new Error(data?.message || data?.error || "Chat request failed (" + response.status + ")");
+    }
+
+    typing.remove();
+
+    if (data.sessionId) {
+      vidaSessionId = data.sessionId;
+      localStorage.setItem("vidaSessionId", vidaSessionId);
+    }
+
+    addChatMessage(data.answer || "I couldn't prepare a response. Please try again.", "bot");
+  } catch (error) {
+    typing.textContent = "Sorry, I couldn't connect to Vida right now. Please try again in a moment.";
+    console.error("Vida chat error:", error);
+  } finally {
+    $("sendBtn").disabled = false;
+    $("sendBtn").textContent = "Send";
+    input.focus();
+  }
+});
+
+/* Visitor registration */
+async function registerVisitor(details) {
+  const response = await fetch(API.visitors, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: details.name,
+      email: details.email,
+      linkedInUrl: details.linkedInUrl || ""
+    })
+  });
+
+  const data = await readResponse(response);
+  if (!response.ok) {
+    throw new Error(data?.message || data?.error || "Visitor registration failed (" + response.status + ")");
+  }
+  if (!data || !data.id) {
+    throw new Error("Visitor was submitted, but the server did not return a visitor ID.");
+  }
+  localStorage.setItem("vidaVisitorId", String(data.id));
+  return data;
+}
+
+$("visitorForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button");
+  const details = Object.fromEntries(new FormData(form).entries());
+
+  button.disabled = true;
+  button.textContent = "Registering...";
+  showMessage("visitorMessage", "Submitting your details...");
+
+  try {
+    const data = await registerVisitor(details);
+    showMessage("visitorMessage", "Your visit has been registered successfully.", "success");
+    form.reset();
+  } catch (error) {
+    showMessage("visitorMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Register Visit";
+  }
+});
+
+/* Contact form */
+$("contactForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button");
+  const details = Object.fromEntries(new FormData(form).entries());
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  showMessage("contactMessage", "Sending your message...");
+
+  try {
+    const response = await fetch(API.contact, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(details)
+    });
+    const data = await readResponse(response);
+    if (!response.ok || data?.success === false) {
+      throw new Error(data?.message || data?.error || "Could not submit your message.");
+    }
+    showMessage("contactMessage", data?.message || "Your message has been submitted successfully.", "success");
+    form.reset();
+  } catch (error) {
+    showMessage("contactMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Message";
+  }
+});
+
+/* Private access: register visitor first, then create access request */
+$("accessForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button");
+  const details = Object.fromEntries(new FormData(form).entries());
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  showMessage("accessMessage", "Registering your details and submitting the request...");
+
+  try {
+    const visitor = await registerVisitor({
+      name: details.name,
+      email: details.email,
+      linkedInUrl: details.linkedInUrl
+    });
+
+    const response = await fetch(API.access, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        visitorId: visitor.id,
+        reason: details.reason
+      })
+    });
+
+    const data = await readResponse(response);
+    if (!response.ok || data?.success === false) {
+      throw new Error(data?.message || data?.error || "Could not submit the access request.");
+    }
+
+    showMessage(
+      "accessMessage",
+      data?.message || "Your private access request has been submitted. Status: PENDING. The portfolio owner will review it.",
+      "success"
+    );
+    form.reset();
+  } catch (error) {
+    showMessage("accessMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Access Request";
+  }
+});
 </script>
 </body>
 </html>
