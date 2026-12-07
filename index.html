@@ -1,623 +1,1143 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8fafc">
-<title>Nibedita Mahanta | Developer Portfolio</title>
+<title>Nibedita Mahanta | Portfolio</title>
 
 <style>
-:root {
-  --bg:#f8fafc;
-  --surface:#ffffff;
-  --text:#172033;
-  --muted:#64748b;
-  --accent:#7657d5;
-  --accent-light:#eee9ff;
-  --border:#e7eaf0;
-  --success:#16865b;
-  --danger:#c24141;
-  --shadow:0 12px 35px rgba(30,41,59,.07);
+:root{
+  --ink:#252525;
+  --muted:#666;
+  --paper:#fff;
+  --soft:#f7f7f5;
+  --line:#e8e8e5;
+  --accent:#a78345;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
+html{scroll-behavior:smooth}
 body{
   font-family:Inter,"Segoe UI",Arial,sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.65;
+  color:var(--ink);
+  background:#fff;
+  overflow-x:hidden;
+  line-height:1.6;
 }
 a{color:inherit;text-decoration:none}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-.container{width:min(1100px,92%);margin:auto}
-header{
-  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
-  backdrop-filter:blur(14px);border-bottom:1px solid var(--border)
+section{padding:85px 8%;scroll-margin-top:75px}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading h2{font-size:32px;font-weight:650;letter-spacing:-.7px}
+.section-heading p{color:var(--muted);margin-top:8px}
+.eyebrow{
+  color:var(--accent);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
-nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:1.15rem;font-weight:800;letter-spacing:-.5px}
-.logo span{color:var(--accent)}
-.nav-links{display:flex;gap:21px;align-items:center;flex-wrap:wrap}
-.nav-links a{font-size:.88rem;color:#475569;font-weight:600}
+.container{max-width:1120px;margin:auto}
+
+/* NAVIGATION */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:15px 8%;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.logo{font-size:20px;font-weight:750;letter-spacing:-.5px}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{font-size:13px;color:#444}
 .nav-links a:hover{color:var(--accent)}
-.menu-btn{display:none;border:0;background:var(--accent-light);padding:8px 12px;border-radius:9px}
-section{padding:78px 0}
-.hero{padding:92px 0 75px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:45px}
-.eyebrow{color:var(--accent);font-weight:700;font-size:.9rem;letter-spacing:1px;text-transform:uppercase}
-h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.08;letter-spacing:-2px;margin:15px 0}
-.gradient-text{background:linear-gradient(100deg,#7657d5,#c078b9);background-clip:text;color:transparent}
-.hero p,.section-intro{color:var(--muted);max-width:650px}
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:1px solid var(--border);border-radius:10px;padding:11px 19px;
-  font-weight:700;font-size:.92rem;background:#fff;color:var(--text);
+.menu-btn{display:none;border:0;background:none;font-size:25px}
+
+/* ORIGINAL-STYLE HERO */
+.hero{
+  min-height:690px;
+  padding:55px 5% 35px;
+  text-align:center;
+  overflow:hidden;
+  background:linear-gradient(120deg,#dff5e8 0%,#e8e6fa 52%,#f7e5ed 100%);
+}
+.hero h1{
+  font-size:clamp(42px,7vw,76px);
+  font-weight:750;
+  letter-spacing:-3px;
+  color:#24252a;
+  padding-top:24px;
+}
+.floating-area{
+  max-width:1100px;
+  height:560px;
+  position:relative;
+  margin:0 auto;
+}
+.f-pill{
+  position:absolute;
+  display:inline-block;
+  padding:26px 56px;
+  border-radius:100px;
+  font-size:clamp(19px,3vw,36px);
+  font-weight:650;
+  color:#282828;
+  box-shadow:0 12px 28px rgba(0,0,0,.10);
+  animation:tairna 5s ease-in-out infinite;
+  white-space:nowrap;
+}
+.pill-java{background:#ffd9c9;top:8%;left:8%;transform:rotate(-8deg)}
+.pill-spring{background:#d8e8ff;top:5%;right:8%;animation-delay:.7s}
+.pill-react{background:#e5d9ff;top:35%;left:34%;animation-delay:1.1s}
+.pill-mysql{background:#fff0b9;top:29%;right:5%;animation-delay:1.6s}
+.pill-html{background:#d4f1d9;top:58%;left:4%;animation-delay:2s}
+.pill-docker{background:#f8d7e8;top:67%;right:12%;animation-delay:2.4s}
+.pill-js{background:#ffe4b8;top:83%;left:36%;animation-delay:1.4s}
+.pill-git{background:#d8e9ed;top:45%;left:70%;animation-delay:2.8s}
+@keyframes tairna{
+  0%,100%{translate:0 0}
+  50%{translate:0 -17px}
+}
+
+/* COMMON */
+.soft-section{background:var(--soft)}
+.about-card{
+  max-width:850px;margin:auto;
+  background:white;border:1px solid var(--line);
+  border-radius:18px;padding:32px;
+}
+.about-card p{color:#555;font-size:16px}
+.about-card p+p{margin-top:14px}
+
+/* SKILLS */
+.skills-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;max-width:1000px;margin:auto;
+}
+.skill{
+  background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:17px 12px;
+  text-align:center;font-size:14px;font-weight:600;
   transition:.2s;
 }
-.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.hero-note{margin-top:22px;font-size:.9rem;color:var(--muted)}
-.hero-art{
-  min-height:300px;border-radius:28px;background:linear-gradient(145deg,#eee9ff,#f7eefa,#e7f2ff);
-  position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+.skill:hover{transform:translateY(-3px);border-color:#c9b58f}
+
+/* EDUCATION */
+.education-list{max-width:820px;margin:auto}
+.edu-item{
+  display:grid;grid-template-columns:145px 1fr;
+  gap:22px;padding:23px 0;border-bottom:1px solid var(--line);
 }
-.hero-art:before,.hero-art:after{
-  content:"";position:absolute;border-radius:50%;border:1px solid rgba(118,87,213,.18)
+.edu-year{font-weight:700;color:var(--accent)}
+.edu-item h3{font-size:18px}
+.edu-item p{color:var(--muted);font-size:14px}
+
+/* PROJECTS */
+.projects-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:22px;max-width:1000px;margin:auto;
 }
-.hero-art:before{width:260px;height:260px}
-.hero-art:after{width:200px;height:200px}
-.hero-initial{
-  width:135px;height:135px;border-radius:35px;background:#fff;
-  box-shadow:0 20px 55px rgba(83,62,143,.15);
-  display:grid;place-items:center;font-size:4rem;font-weight:800;color:var(--accent);
-  transform:rotate(-5deg);z-index:1
+.project-card{
+  background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:25px;
+  display:flex;flex-direction:column;gap:12px;
 }
-.floating-pill{
-  position:absolute;background:rgba(255,255,255,.9);padding:9px 14px;
-  border-radius:30px;font-size:.82rem;font-weight:700;box-shadow:var(--shadow);
-  animation:float 5s ease-in-out infinite
+.project-card h3{font-size:20px}
+.project-card p{color:#5d5d5d;font-size:14px}
+.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.project-tags span{
+  background:#f1f0ec;border-radius:30px;
+  padding:5px 11px;font-size:12px;color:#555;
 }
-.pill-one{top:15%;left:8%}
-.pill-two{right:8%;top:23%;animation-delay:1s}
-.pill-three{bottom:15%;left:14%;animation-delay:2s}
-.pill-four{bottom:18%;right:10%;animation-delay:1.5s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.section-heading{text-align:center;margin-bottom:38px}
-.section-heading h2{font-size:2rem;letter-spacing:-.7px;margin-bottom:9px}
-.section-heading p{color:var(--muted)}
-.about-card,.project-card,.form-card,.vida-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:18px;padding:28px;box-shadow:var(--shadow)
+.project-status{font-size:12px;color:#8b6b35;font-weight:700}
+
+/* CERTIFICATIONS */
+.cert-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:14px;max-width:850px;margin:auto;
 }
-.about-card p{color:#526075}
-.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.skill-card{
-  background:#fff;border:1px solid var(--border);border-radius:14px;
-  padding:19px;text-align:center;font-weight:700;transition:.2s
+.cert{
+  padding:19px;background:white;border:1px solid var(--line);
+  border-radius:12px;display:flex;gap:13px;align-items:flex-start;
 }
-.skill-card:hover{transform:translateY(-4px);border-color:#c9baf7}
-.skill-card small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
-.timeline{max-width:760px;margin:auto;position:relative}
-.timeline:before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:#ddd4f8}
-.edu-item{position:relative;padding:0 0 28px 42px}
-.edu-item:before{
-  content:"";position:absolute;left:5px;top:7px;width:16px;height:16px;
-  border-radius:50%;background:var(--accent);border:3px solid #eee9ff
+.cert-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:#f0eadf;display:grid;place-items:center;
+  font-size:17px;flex-shrink:0;
 }
-.edu-item h3{font-size:1.05rem}
-.edu-item p{color:var(--muted);font-size:.93rem}
-.edu-year{color:var(--accent);font-weight:700;font-size:.85rem}
-.project-card{max-width:850px;margin:auto}
-.project-top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.project-top h3{font-size:1.25rem}
-.status{background:#fff5dc;color:#936400;border-radius:20px;padding:5px 11px;font-size:.78rem;font-weight:700;height:max-content}
-.project-card p{color:var(--muted);margin:14px 0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
-.tag{background:#f1effb;color:#5944a3;padding:6px 11px;border-radius:20px;font-size:.8rem;font-weight:600}
-.vida-card{max-width:760px;margin:auto;padding:0;overflow:hidden}
-.vida-header{padding:19px 22px;background:#f4f0ff;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.vida-title{font-weight:800}
-.online-status{font-size:.8rem;color:var(--muted)}
-.status-dot{display:inline-block;width:8px;height:8px;background:#d59b36;border-radius:50%;margin-right:6px}
-.status-dot.online{background:#16a36a}
-.chat-messages{height:330px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:13px;background:#fcfcfe}
-.message{max-width:85%;padding:11px 14px;border-radius:14px;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere}
-.message.bot{align-self:flex-start;background:#f0edfa}
-.message.user{align-self:flex-end;background:var(--accent);color:#fff}
-.chat-controls{display:flex;gap:9px;padding:15px;border-top:1px solid var(--border)}
-.chat-controls input{flex:1;min-width:0;border:1px solid var(--border);border-radius:10px;padding:12px;outline:none}
-.chat-controls input:focus,.form-card input:focus,.form-card textarea:focus{border-color:var(--accent)}
-.chat-controls button{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:0 18px;font-weight:700}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.form-card h3{margin-bottom:7px}
-.form-card>p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
-.form-card form{display:flex;flex-direction:column;gap:12px}
-.form-card input,.form-card textarea{
-  width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;
-  outline:none;background:#fff;color:var(--text)
+.cert h3{font-size:15px}
+.cert p{font-size:13px;color:var(--muted)}
+
+/* CREATIVE GALLERY */
+.creative-wrap{max-width:1100px;margin:auto}
+.gallery-controls{
+  display:flex;justify-content:flex-end;gap:9px;
+  margin-bottom:15px;
 }
-.form-card textarea{min-height:115px;resize:vertical}
-.form-card button{border:0;background:var(--accent);color:#fff;border-radius:9px;padding:12px;font-weight:700}
-.form-message{font-size:.88rem;min-height:22px;color:var(--muted)}
-.form-message.success{color:var(--success)}
-.form-message.error{color:var(--danger)}
-.contact-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-footer{text-align:center;padding:28px 0;color:var(--muted);font-size:.88rem;border-top:1px solid var(--border)}
-footer a{color:var(--accent);font-weight:700}
-@media(max-width:800px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-art{min-height:260px}
-  .skills-grid{grid-template-columns:repeat(2,1fr)}
-  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:18px 5%;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start}
-  .nav-links.open{display:flex}
+.gallery-controls button{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid #d9d9d4;background:white;font-size:20px;
+}
+.gallery-controls button:hover{background:#f0eee9}
+.creative-track{
+  display:flex;gap:18px;overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  padding:4px 2px 18px;
+}
+.creative-track::-webkit-scrollbar{display:none}
+.creative-card{
+  flex:0 0 calc(33.333% - 12px);
+  min-width:260px;scroll-snap-align:start;
+  border:1px solid var(--line);border-radius:16px;
+  background:white;overflow:hidden;
+}
+.creative-art{
+  height:205px;background:#f1eee7;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+}
+.creative-copy{padding:19px}
+.creative-copy h3{font-size:18px;margin-bottom:6px}
+.creative-copy p{font-size:13px;color:var(--muted)}
+
+/* Hand-built puzzle illustration */
+.puzzle-board{
+  width:190px;height:145px;display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,1fr);
+  gap:4px;transform:rotate(-5deg);
+  filter:drop-shadow(0 8px 7px rgba(0,0,0,.12));
+}
+.piece{position:relative;border:2px solid rgba(255,255,255,.8)}
+.piece:nth-child(1){background:#e5a66f}
+.piece:nth-child(2){background:#82a9a1}
+.piece:nth-child(3){background:#d7b65f}
+.piece:nth-child(4){background:#b77d68}
+.piece:nth-child(5){background:#8b9cb7}
+.piece:nth-child(6){background:#d9c7a7}
+.piece:after{
+  content:"";position:absolute;width:18px;height:18px;
+  border-radius:50%;background:inherit;
+  border:2px solid rgba(255,255,255,.8);
+  right:-11px;top:calc(50% - 9px);z-index:2;
+}
+.piece:nth-child(3):after,.piece:nth-child(6):after{display:none}
+.piece:nth-child(4):before{
+  content:"";position:absolute;width:18px;height:18px;
+  border-radius:50%;background:inherit;
+  border:2px solid rgba(255,255,255,.8);
+  left:calc(50% - 9px);top:-11px;z-index:2;
+}
+
+/* Paper craft illustration */
+.paper-scene{position:relative;width:190px;height:155px}
+.paper-card{
+  position:absolute;width:105px;height:125px;
+  background:#fffdf7;border:1px solid #d7cdbd;
+  box-shadow:0 8px 15px #00000015;
+  left:40px;top:15px;transform:rotate(-7deg);
+}
+.paper-card:before{
+  content:"";position:absolute;left:30px;top:22px;
+  width:43px;height:43px;background:#e8a8a5;
+  clip-path:polygon(50% 100%,0 35%,10% 10%,35% 0,50% 20%,65% 0,90% 10%,100% 35%);
+}
+.paper-card:after{
+  content:"A little creativity";position:absolute;
+  bottom:18px;left:9px;right:9px;text-align:center;
+  font-size:9px;color:#8a6e58;
+}
+.paper-shape{
+  position:absolute;width:35px;height:35px;
+  background:#d8a85e;clip-path:polygon(50% 0,100% 100%,0 100%);
+  right:20px;bottom:14px;transform:rotate(22deg);
+}
+
+/* Clay illustration */
+.clay-scene{width:190px;height:160px;position:relative}
+.clay-base{
+  position:absolute;width:120px;height:42px;
+  background:#c88f70;border-radius:50%;
+  bottom:20px;left:35px;
+  box-shadow:inset 0 -8px 0 #a96f55;
+}
+.clay-pot{
+  position:absolute;width:75px;height:82px;
+  background:linear-gradient(90deg,#b87556,#d59b77,#b87556);
+  border-radius:12px 12px 35px 35px;
+  bottom:47px;left:58px;
+}
+.clay-pot:before{
+  content:"";position:absolute;width:82px;height:16px;
+  left:-4px;top:-5px;background:#a96e53;border-radius:50%;
+}
+
+/* Drawing illustration */
+.sketch-paper{
+  width:150px;height:175px;background:#fff;
+  border:1px solid #ddd5c9;box-shadow:0 8px 15px #00000012;
+  display:grid;place-items:center;transform:rotate(4deg);
+}
+.sketch-paper svg{width:115px;height:140px}
+
+/* Fashion illustration */
+.fashion-paper{
+  width:150px;height:175px;background:#fff;
+  border:1px solid #ddd5c9;box-shadow:0 8px 15px #00000012;
+  display:grid;place-items:center;transform:rotate(-4deg);
+}
+.fashion-paper svg{width:112px;height:145px}
+
+/* PERSONAL INTERESTS */
+.personal-interests{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:13px;margin:32px auto 0;
+}
+.interest{
+  border:1px solid var(--line);border-radius:40px;
+  padding:12px 20px;background:white;font-size:14px;
+}
+
+/* VIDA CHAT */
+.vida-box{
+  max-width:720px;margin:auto;background:white;
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+}
+.vida-head{padding:19px 22px;background:#f2f0eb}
+.vida-head h3{font-size:18px}
+.vida-head p{font-size:13px;color:var(--muted)}
+.chat-messages{
+  height:260px;overflow-y:auto;padding:20px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.chat-msg{
+  max-width:85%;padding:11px 14px;
+  border-radius:13px;font-size:14px;white-space:pre-wrap;
+}
+.bot-msg{background:#f1f0ec;align-self:flex-start}
+.user-msg{background:#e6eee7;align-self:flex-end}
+.chat-form{
+  display:flex;gap:8px;padding:13px;border-top:1px solid var(--line);
+}
+.chat-form input{flex:1;min-width:0}
+.chat-form button,.primary-btn{
+  border:0;background:#292929;color:white;
+  border-radius:8px;padding:11px 17px;
+}
+.chat-form input,.form-field input,.form-field textarea{
+  width:100%;border:1px solid #deded9;
+  border-radius:8px;padding:12px;background:white;
+  outline:none;
+}
+.chat-form input:focus,.form-field input:focus,.form-field textarea:focus{
+  border-color:#a78345;
+}
+
+/* CONTACT + FORMS */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:25px;max-width:950px;margin:auto;
+}
+.contact-info,.form-card{
+  background:white;border:1px solid var(--line);
+  border-radius:15px;padding:25px;
+}
+.contact-info p{color:var(--muted);font-size:14px;margin:8px 0 18px}
+.social-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.social-links a{
+  border:1px solid var(--line);border-radius:8px;
+  padding:9px 13px;font-size:13px;
+}
+.form-card h3{font-size:19px;margin-bottom:15px}
+.form-field{margin-bottom:13px}
+.form-field label{display:block;font-size:13px;margin-bottom:5px;font-weight:600}
+.form-field textarea{min-height:105px;resize:vertical}
+.form-card button{width:100%;margin-top:4px}
+.form-note{font-size:12px;color:var(--muted);margin-top:10px}
+.form-status{font-size:13px;margin-top:12px;min-height:20px}
+.secondary-forms{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;max-width:950px;margin:25px auto 0;
+}
+
+/* FOOTER */
+footer{
+  padding:25px 8%;text-align:center;
+  color:#777;font-size:13px;border-top:1px solid var(--line);
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+  section{padding:70px 6%}
+  .skills-grid{grid-template-columns:repeat(3,1fr)}
+  .creative-card{flex-basis:45%}
+  .f-pill{padding:20px 32px}
+  .pill-react{left:27%}
+  .pill-git{left:66%}
+}
+@media(max-width:650px){
+  nav{padding:13px 5%}
   .menu-btn{display:block}
-}
-@media(max-width:600px){
-  section{padding:60px 0}
-  .hero{padding:65px 0 55px}
-  .form-grid{grid-template-columns:1fr}
-  .about-card,.project-card,.form-card{padding:21px}
-  .chat-messages{height:300px}
+  .nav-links{
+    display:none;position:absolute;top:59px;left:0;right:0;
+    background:white;padding:18px 6%;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:15px;
+  }
+  .nav-links.open{display:flex}
+  .hero{min-height:620px;padding:35px 4% 20px}
+  .hero h1{letter-spacing:-2px;padding-top:30px}
+  .floating-area{height:490px;margin-top:10px}
+  .f-pill{font-size:19px;padding:17px 25px}
+  .pill-java{left:1%;top:7%}
+  .pill-spring{right:0;top:5%}
+  .pill-react{left:25%;top:30%}
+  .pill-mysql{right:0;top:43%}
+  .pill-html{left:0;top:57%}
+  .pill-docker{right:2%;top:72%}
+  .pill-js{left:22%;top:86%}
+  .pill-git{left:57%;top:26%}
+  .skills-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .projects-grid,.cert-grid,.contact-grid,.secondary-forms{grid-template-columns:1fr}
+  .edu-item{grid-template-columns:95px 1fr;gap:12px}
+  .creative-card{flex-basis:82%;min-width:250px}
+  .about-card{padding:23px}
+  .section-heading h2{font-size:27px}
 }
 </style>
 </head>
 
 <body>
-<header>
-  <nav class="container">
-    <a class="logo" href="#home">Nibedita<span>.</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#projects">Projects</a>
-      <a href="#vida">Vida AI</a>
-      <a href="#contact">Contact</a>
-      <a href="#private-access">Private Access</a>
-    </div>
-  </nav>
+
+<nav>
+  <a class="logo" href="#home">NM.</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#creative">Creative Side</a>
+    <a href="#vida">Vida AI</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO: original floating pill concept, no tagline -->
+<header class="hero" id="home">
+  <h1>Nibedita Mahanta</h1>
+  <div class="floating-area">
+    <span class="f-pill pill-java">Java</span>
+    <span class="f-pill pill-spring">Spring Boot</span>
+    <span class="f-pill pill-react">React</span>
+    <span class="f-pill pill-mysql">MySQL</span>
+    <span class="f-pill pill-html">HTML / CSS</span>
+    <span class="f-pill pill-docker">Docker</span>
+    <span class="f-pill pill-js">JavaScript</span>
+    <span class="f-pill pill-git">Git &amp; GitHub</span>
+  </div>
 </header>
 
 <main>
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">Welcome to my portfolio</div>
-      <h1>Hi, I'm <span class="gradient-text">Nibedita Mahanta</span></h1>
-      <h2 style="font-size:1.25rem;font-weight:650;margin-bottom:13px">Computer Applications Graduate</h2>
-      <p>
-        I enjoy learning new technologies and building practical software projects.
-        My interests include Java development, databases, backend systems and creating
-        useful digital experiences.
-      </p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#projects">Explore Projects</a>
-        <a class="btn" href="#contact">Contact Me</a>
-      </div>
-      <div class="hero-note">Based in Bhubaneswar, Odisha, India</div>
-    </div>
-    <div class="hero-art" aria-label="Portfolio decorative illustration">
-      <div class="hero-initial">N</div>
-      <span class="floating-pill pill-one">Java</span>
-      <span class="floating-pill pill-two">SQL</span>
-      <span class="floating-pill pill-three">Spring Boot</span>
-      <span class="floating-pill pill-four">Problem Solving</span>
-    </div>
-  </div>
-</section>
 
-<section id="about">
+<!-- ABOUT -->
+<section id="about" class="soft-section">
   <div class="container">
-    <div class="section-heading"><h2>About Me</h2><p>A little introduction</p></div>
+    <div class="section-heading">
+      <span class="eyebrow">A little about me</span>
+      <h2>About Me</h2>
+    </div>
     <div class="about-card">
       <p>
-        I have completed my Master of Computer Applications and hold a Bachelor
-        of Computer Applications degree. I have a technical foundation in Java,
-        SQL, Python and web technologies. I enjoy understanding how applications
-        work, solving problems and continuously improving my development skills.
-        I am looking forward to opportunities where I can learn, contribute and
-        grow as a technology professional.
+        I have completed my Master of Computer Applications (MCA) from
+        Sikkim Manipal University and Bachelor of Computer Applications
+        (BCA) from Utkal University.
+      </p>
+      <p>
+        My technical interests include Java, Python, SQL, Spring Boot,
+        web development and databases. I enjoy learning how applications
+        work, solving problems and building projects that combine
+        practical functionality with thoughtful design.
+      </p>
+      <p>
+        Along with technology, I enjoy creative activities such as
+        drawing, paper craft, clay modelling, fashion ideas and puzzles.
+        I like learning by observing something and trying to create it
+        in my own way.
       </p>
     </div>
   </div>
 </section>
 
+<!-- SKILLS -->
 <section id="skills">
   <div class="container">
-    <div class="section-heading"><h2>Technical Skills</h2><p>Technologies and tools I have been learning</p></div>
+    <div class="section-heading">
+      <span class="eyebrow">What I work with</span>
+      <h2>Technical Skills</h2>
+      <p>Technologies and concepts I have learned and practised.</p>
+    </div>
     <div class="skills-grid">
-      <div class="skill-card">Java<small>Programming</small></div>
-      <div class="skill-card">Python<small>Programming basics</small></div>
-      <div class="skill-card">Spring Boot<small>Backend development</small></div>
-      <div class="skill-card">REST APIs<small>API integration</small></div>
-      <div class="skill-card">MySQL<small>Database</small></div>
-      <div class="skill-card">SQL<small>Queries and data</small></div>
-      <div class="skill-card">HTML & CSS<small>Frontend</small></div>
-      <div class="skill-card">JavaScript<small>Frontend basics</small></div>
-      <div class="skill-card">React<small>Frontend framework</small></div>
-      <div class="skill-card">Git & GitHub<small>Version control</small></div>
-      <div class="skill-card">Docker<small>Container basics</small></div>
-      <div class="skill-card">Networking<small>TCP/IP fundamentals</small></div>
+      <div class="skill">Java</div>
+      <div class="skill">Python</div>
+      <div class="skill">SQL</div>
+      <div class="skill">MySQL</div>
+      <div class="skill">Spring Boot</div>
+      <div class="skill">REST APIs</div>
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React</div>
+      <div class="skill">Git &amp; GitHub</div>
+      <div class="skill">Docker</div>
+      <div class="skill">Networking Fundamentals</div>
+      <div class="skill">TCP/IP</div>
+      <div class="skill">Linux Basics</div>
+      <div class="skill">Windows</div>
     </div>
   </div>
 </section>
 
-<section id="education">
+<!-- EDUCATION -->
+<section id="education" class="soft-section">
   <div class="container">
-    <div class="section-heading"><h2>Education</h2><p>My academic journey</p></div>
-    <div class="timeline">
+    <div class="section-heading">
+      <span class="eyebrow">Academic background</span>
+      <h2>Education</h2>
+    </div>
+    <div class="education-list">
       <div class="edu-item">
         <div class="edu-year">2024 – 2026</div>
-        <h3>Master of Computer Applications (MCA)</h3>
-        <p>Sikkim Manipal University</p>
-        <p>CGPA: 8.825 / 10</p>
+        <div>
+          <h3>Master of Computer Applications (MCA)</h3>
+          <p>Sikkim Manipal University</p>
+          <p>CGPA: 8.825 / 10</p>
+        </div>
       </div>
       <div class="edu-item">
         <div class="edu-year">2019 – 2022</div>
-        <h3>Bachelor of Computer Applications (BCA)</h3>
-        <p>Utkal University</p>
-        <p>CGPA: 7.62 / 10</p>
+        <div>
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p>Utkal University</p>
+          <p>CGPA: 7.62 / 10</p>
+        </div>
       </div>
       <div class="edu-item">
         <div class="edu-year">2017 – 2019</div>
-        <h3>Higher Secondary</h3>
-        <p>Prakruti Science College</p>
-        <p>CHSE Odisha</p>
+        <div>
+          <h3>Higher Secondary</h3>
+          <p>Prakruti Science College | CHSE Odisha</p>
+          <p>Percentage: 50%</p>
+        </div>
       </div>
       <div class="edu-item">
         <div class="edu-year">2017</div>
-        <h3>Secondary Education</h3>
-        <p>Chhatenpali Gram Panchayat High School</p>
-        <p>BSE Odisha</p>
+        <div>
+          <h3>Secondary Education</h3>
+          <p>Chhatenpali Gram Panchayat High School | BSE Odisha</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- PROJECTS -->
 <section id="projects">
   <div class="container">
-    <div class="section-heading"><h2>Projects</h2><p>Practical work and learning in progress</p></div>
-    <article class="project-card">
-      <div class="project-top">
+    <div class="section-heading">
+      <span class="eyebrow">Things I have been building</span>
+      <h2>Projects</h2>
+    </div>
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <span class="project-status">Portfolio project</span>
+        <h3>Vida AI – Portfolio Assistant</h3>
+        <p>
+          An AI-powered assistant created for my portfolio. Visitors can
+          interact with Vida to learn about my background and projects.
+          The backend handles chat requests and visitor-related features.
+        </p>
+        <div class="project-tags">
+          <span>Java</span><span>Spring Boot</span>
+          <span>MySQL</span><span>AI API</span><span>REST API</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="project-status">In development</span>
         <h3>AI-Powered Designer Fashion E-Commerce Platform</h3>
-        <span class="status">In Development</span>
-      </div>
-      <p>
-        A full-stack project concept focused on designer fashion product management
-        and e-commerce workflows. The project explores product and order management,
-        designer verification, and business insights such as festival demand and
-        sales performance. Some features are still under development.
-      </p>
-      <div class="tags">
-        <span class="tag">Java</span><span class="tag">Spring Boot</span>
-        <span class="tag">React</span><span class="tag">MySQL</span>
-        <span class="tag">Docker</span>
-      </div>
-    </article>
+        <p>
+          A project exploring designer and product management, orders,
+          designer verification and business insights. Planned features
+          include festival-demand analysis and sales and profitability
+          insights.
+        </p>
+        <div class="project-tags">
+          <span>Spring Boot</span><span>React</span>
+          <span>MySQL</span><span>Docker</span>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="project-status">Academic / practice project</span>
+        <h3>Automated Vulnerability Assessment Simulation</h3>
+        <p>
+          A Java-based simulation that checks example security conditions
+          such as password strength, firewall status, MFA, software
+          updates and antivirus status.
+        </p>
+        <div class="project-tags">
+          <span>Java</span><span>Cybersecurity</span>
+          <span>Security Fundamentals</span>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
-<section id="vida">
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="soft-section">
   <div class="container">
     <div class="section-heading">
-      <h2>Meet Vida AI</h2>
-      <p>My portfolio assistant</p>
+      <span class="eyebrow">Learning and development</span>
+      <h2>Certifications</h2>
     </div>
-    <div class="vida-card">
-      <div class="vida-header">
+    <div class="cert-grid">
+      <div class="cert">
+        <div class="cert-mark">✓</div>
         <div>
-          <div class="vida-title">Vida · AI Buddy</div>
-          <div class="online-status"><span class="status-dot" id="vidaDot"></span><span id="vidaStatus">Checking connection...</span></div>
+          <h3>Cyber Security Foundation</h3>
+          <p>Infosys Springboard</p>
         </div>
-        <span aria-hidden="true">✦</span>
+      </div>
+      <div class="cert">
+        <div class="cert-mark">✓</div>
+        <div>
+          <h3>SQL for Data Science</h3>
+          <p>Coursera</p>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-mark">✓</div>
+        <div>
+          <h3>Cloud Computing</h3>
+          <p>IBM | Coursera</p>
+        </div>
+      </div>
+      <div class="cert">
+        <div class="cert-mark">✓</div>
+        <div>
+          <h3>Microsoft Learn Badge</h3>
+          <p>Microsoft Learn</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATIVE SIDE: swipeable cards -->
+<section id="creative">
+  <div class="container creative-wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Beyond technology</span>
+      <h2>My Creative Side</h2>
+      <p>I enjoy exploring ideas and creating things with my hands.</p>
+    </div>
+
+    <div class="gallery-controls">
+      <button type="button" id="galleryPrev" aria-label="Previous cards">‹</button>
+      <button type="button" id="galleryNext" aria-label="Next cards">›</button>
+    </div>
+
+    <div class="creative-track" id="creativeTrack">
+
+      <article class="creative-card">
+        <div class="creative-art">
+          <div class="puzzle-board" aria-label="Illustration of a jigsaw puzzle">
+            <div class="piece"></div><div class="piece"></div><div class="piece"></div>
+            <div class="piece"></div><div class="piece"></div><div class="piece"></div>
+          </div>
+        </div>
+        <div class="creative-copy">
+          <h3>Jigsaw &amp; Object Puzzles</h3>
+          <p>
+            I enjoy joining scattered picture pieces to complete an image,
+            whether it is a character, a bottle or another object.
+          </p>
+        </div>
+      </article>
+
+      <article class="creative-card">
+        <div class="creative-art">
+          <div class="paper-scene" aria-label="Handmade paper card illustration">
+            <div class="paper-card"></div>
+            <div class="paper-shape"></div>
+          </div>
+        </div>
+        <div class="creative-copy">
+          <h3>Paper Craft &amp; Card Making</h3>
+          <p>
+            Making cards and decorative creations by cutting, folding
+            and arranging paper in different ways.
+          </p>
+        </div>
+      </article>
+
+      <article class="creative-card">
+        <div class="creative-art">
+          <div class="clay-scene" aria-label="Clay pot illustration">
+            <div class="clay-base"></div>
+            <div class="clay-pot"></div>
+          </div>
+        </div>
+        <div class="creative-copy">
+          <h3>Clay Modelling</h3>
+          <p>
+            Creating small shapes and objects using clay and exploring
+            ideas through hands-on work.
+          </p>
+        </div>
+      </article>
+
+      <article class="creative-card">
+        <div class="creative-art">
+          <div class="sketch-paper">
+            <svg viewBox="0 0 120 150" fill="none" stroke="#555" stroke-width="1.5">
+              <path d="M25 120 L48 28 L71 120 M35 82 L63 82 M29 104 L68 104"/>
+              <path d="M48 28 Q38 18 42 10 Q55 2 63 13 Q67 20 48 28Z"/>
+              <path d="M48 28 Q60 42 78 47 L69 58 L60 48"/>
+              <path d="M48 28 Q35 45 23 51 L18 43 L39 29"/>
+              <path d="M48 28 L47 120 M71 120 L80 127 L40 127 L25 120"/>
+              <path d="M35 82 L63 82 M31 96 L67 96"/>
+            </svg>
+          </div>
+        </div>
+        <div class="creative-copy">
+          <h3>Drawing &amp; Sketching</h3>
+          <p>
+            I like observing something and trying to draw it on paper.
+            I enjoy it as a creative hobby, not as professional artwork.
+          </p>
+        </div>
+      </article>
+
+      <article class="creative-card">
+        <div class="creative-art">
+          <div class="fashion-paper">
+            <svg viewBox="0 0 120 150" fill="none" stroke="#65594f" stroke-width="1.5">
+              <circle cx="60" cy="15" r="8"/>
+              <path d="M52 25 L43 34 L33 54 L43 60 L49 48 L47 70 L34 126 L86 126 L73 70 L71 48 L78 60 L88 54 L77 34 L68 25"/>
+              <path d="M47 70 Q60 78 73 70"/>
+              <path d="M47 70 L34 126 Q60 139 86 126 L73 70"/>
+              <path d="M43 34 Q60 42 77 34"/>
+              <path d="M47 84 Q60 90 73 84"/>
+            </svg>
+          </div>
+        </div>
+        <div class="creative-copy">
+          <h3>Fashion &amp; Outfit Ideas</h3>
+          <p>
+            Exploring how a dress could look, arranging design ideas
+            and drawing outfit concepts on paper.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="personal-interests">
+      <span class="interest">Singing</span>
+      <span class="interest">Dancing</span>
+      <span class="interest">Acting</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIDA AI -->
+<section id="vida" class="soft-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">Meet my portfolio assistant</span>
+      <h2>Chat with Vida</h2>
+      <p>Ask Vida about my education, skills and projects.</p>
+    </div>
+
+    <div class="vida-box">
+      <div class="vida-head">
+        <h3>Vida AI</h3>
+        <p id="vidaStatus">Connecting to assistant...</p>
       </div>
       <div class="chat-messages" id="chatMessages" aria-live="polite">
-        <div class="message bot">Hi! I'm Vida, Nibedita's AI buddy. Welcome to her portfolio! How can I help you?</div>
-      </div>
-      <form class="chat-controls" id="chatForm">
-        <input id="chatInput" type="text" placeholder="Ask me something..." autocomplete="off" aria-label="Message Vida" required>
-        <button type="submit" id="sendBtn">Send</button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="section-heading"><h2>Get in Touch</h2><p>Have an opportunity or a question? Send me a message.</p></div>
-    <div class="form-grid">
-      <div class="form-card">
-        <h3>Contact Me</h3>
-        <p>Your message will be submitted through the portfolio backend.</p>
-        <form id="contactForm">
-          <input name="name" placeholder="Your name" required maxlength="100">
-          <input name="email" type="email" placeholder="Your email address" required maxlength="150">
-          <textarea name="message" placeholder="Write your message..." required maxlength="3000"></textarea>
-          <button type="submit">Submit Message</button>
-          <div class="form-message" id="contactMessage" role="status"></div>
-        </form>
-      </div>
-      <div class="form-card">
-        <h3>Connect with Me</h3>
-        <p>You can also find me through these professional profiles.</p>
-        <div class="contact-links">
-          <a class="btn" href="https://www.linkedin.com/in/nibedita-mahanta/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn" href="https://github.com/Nibedita789" target="_blank" rel="noopener">GitHub ↗</a>
+        <div class="chat-msg bot-msg">
+          Hi! I'm Vida, Nibedita's AI buddy. Welcome to her portfolio!
         </div>
       </div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Ask me something..." autocomplete="off" required>
+        <button type="submit">Send</button>
+      </form>
     </div>
   </div>
 </section>
 
-<section id="private-access">
+<!-- CONTACT -->
+<section id="contact">
   <div class="container">
     <div class="section-heading">
-      <h2>Private Access Request</h2>
-      <p>Request access to private portfolio information or materials.</p>
+      <span class="eyebrow">Let's connect</span>
+      <h2>Contact</h2>
+      <p>Have a question or an opportunity to discuss? Send a message.</p>
     </div>
-    <div class="form-card" style="max-width:700px;margin:auto">
-      <h3>Request Private Access</h3>
-      <p>Enter your details and explain why you need access. Your request will be reviewed by the portfolio owner.</p>
-      <form id="accessForm">
-        <input name="name" placeholder="Your full name" required maxlength="100">
-        <input name="email" type="email" placeholder="Your email address" required maxlength="150">
-        <input name="linkedInUrl" type="url" placeholder="LinkedIn profile URL (optional)">
-        <textarea name="reason" placeholder="Why would you like private access?" required maxlength="1000"></textarea>
-        <button type="submit">Submit Access Request</button>
-        <div class="form-message" id="accessMessage" role="status"></div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Get in touch</h3>
+        <p>
+          I am open to connecting about learning, technology,
+          projects and suitable opportunities.
+        </p>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/nibedita-mahanta/"
+             target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/Nibedita789"
+             target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+      <form class="form-card" id="contactForm">
+        <h3>Send a message</h3>
+        <div class="form-field">
+          <label for="contactName">Your name</label>
+          <input id="contactName" name="name" required>
+        </div>
+        <div class="form-field">
+          <label for="contactEmail">Email address</label>
+          <input id="contactEmail" name="email" type="email" required>
+        </div>
+        <div class="form-field">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" required></textarea>
+        </div>
+        <button class="primary-btn" type="submit">Submit message</button>
+        <p class="form-status" id="contactStatus" aria-live="polite"></p>
       </form>
     </div>
 
-    <div class="form-card" style="max-width:700px;margin:22px auto 0">
-      <h3>Register Your Visit</h3>
-      <p>Registration is optional. You can register your visit using your details.</p>
-      <form id="visitorForm">
-        <input name="name" placeholder="Your full name" required maxlength="100">
-        <input name="email" type="email" placeholder="Your email address" required maxlength="150">
-        <input name="linkedInUrl" type="url" placeholder="LinkedIn profile URL (optional)">
-        <button type="submit">Register Visit</button>
-        <div class="form-message" id="visitorMessage" role="status"></div>
+    <!-- PRIVATE ACCESS + OPTIONAL VISITOR REGISTRATION -->
+    <div class="secondary-forms">
+      <form class="form-card" id="accessForm">
+        <h3>Request Private Access</h3>
+        <p class="form-note">
+          Some portfolio content may be shared privately after a request
+          is reviewed. Submitting this form does not grant instant access.
+        </p>
+        <div class="form-field">
+          <label for="accessName">Your name</label>
+          <input id="accessName" required>
+        </div>
+        <div class="form-field">
+          <label for="accessEmail">Email address</label>
+          <input id="accessEmail" type="email" required>
+        </div>
+        <div class="form-field">
+          <label for="accessLinkedin">LinkedIn URL (optional)</label>
+          <input id="accessLinkedin" type="url" placeholder="https://www.linkedin.com/in/...">
+        </div>
+        <div class="form-field">
+          <label for="accessReason">Why do you need access?</label>
+          <textarea id="accessReason" required></textarea>
+        </div>
+        <button class="primary-btn" type="submit">Submit access request</button>
+        <p class="form-status" id="accessStatus" aria-live="polite"></p>
+      </form>
+
+      <form class="form-card" id="visitorForm">
+        <h3>Visitor Registration</h3>
+        <p class="form-note">
+          Optional: register your visit if you would like to leave
+          your details.
+        </p>
+        <div class="form-field">
+          <label for="visitorName">Your name</label>
+          <input id="visitorName" required>
+        </div>
+        <div class="form-field">
+          <label for="visitorEmail">Email address</label>
+          <input id="visitorEmail" type="email" required>
+        </div>
+        <div class="form-field">
+          <label for="visitorLinkedin">LinkedIn URL (optional)</label>
+          <input id="visitorLinkedin" type="url" placeholder="https://www.linkedin.com/in/...">
+        </div>
+        <button class="primary-btn" type="submit">Register visit</button>
+        <p class="form-status" id="visitorStatus" aria-live="polite"></p>
       </form>
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
-  <div class="container">
-    © 2026 Nibedita Mahanta · Built with care
-  </div>
+  © <span id="year"></span> Nibedita Mahanta. All rights reserved.
 </footer>
 
 <script>
-/* Backend base URL */
+/* -------------------------------------------------
+   BACKEND CONFIGURATION
+   Keep the base URL only. Do not add /api/... here.
+-------------------------------------------------- */
 const API_BASE = "https://improved-space-potato-vxj4rvq94rxcxjxq-8080.app.github.dev";
 
-const API = {
-  health: `${API_BASE}/api/vida/health`,
-  chat: `${API_BASE}/api/vida/chat`,
-  visitors: `${API_BASE}/api/visitors`,
-  contact: `${API_BASE}/api/contact`,
-  access: `${API_BASE}/api/access-requests`
-};
+/* Navigation menu */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-const $ = (id) => document.getElementById(id);
-
-$("menuBtn").addEventListener("click", () => {
-  $("navLinks").classList.toggle("open");
-});
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => $("navLinks").classList.remove("open"));
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
 });
 
-function showMessage(elementId, message, type = "") {
-  const el = $(elementId);
-  el.textContent = message;
-  el.className = "form-message" + (type ? " " + type : "");
-}
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
 
-async function readResponse(response) {
-  const contentType = response.headers.get("content-type") || "";
-  if (contentType.includes("application/json")) {
-    return await response.json();
+/* Footer year */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Swipeable creative gallery */
+const creativeTrack = document.getElementById("creativeTrack");
+
+document.getElementById("galleryNext").addEventListener("click", () => {
+  creativeTrack.scrollBy({
+    left: creativeTrack.clientWidth * 0.8,
+    behavior: "smooth"
+  });
+});
+
+document.getElementById("galleryPrev").addEventListener("click", () => {
+  creativeTrack.scrollBy({
+    left: -creativeTrack.clientWidth * 0.8,
+    behavior: "smooth"
+  });
+});
+
+/* Common API helper */
+async function apiRequest(path, options = {}) {
+  const response = await fetch(API_BASE + path, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {})
+    }
+  });
+
+  const raw = await response.text();
+  let data = {};
+
+  try {
+    data = raw ? JSON.parse(raw) : {};
+  } catch {
+    data = { message: raw };
   }
-  return await response.text();
+
+  if (!response.ok) {
+    throw new Error(
+      data.message || data.error || `Request failed (${response.status})`
+    );
+  }
+
+  return data;
 }
 
-/* Backend connection check */
+/* VIDA AI HEALTH */
+const vidaStatus = document.getElementById("vidaStatus");
+
 async function checkVidaHealth() {
   try {
-    const response = await fetch(API.health, { method: "GET" });
-    if (!response.ok) throw new Error("Backend returned " + response.status);
-    $("vidaStatus").textContent = "Backend connected";
-    $("vidaDot").classList.add("online");
+    await fetch(API_BASE + "/api/vida/health");
+    vidaStatus.textContent = "Assistant service is reachable";
   } catch (error) {
-    $("vidaStatus").textContent = "Backend connection unavailable";
-    $("vidaDot").classList.remove("online");
+    vidaStatus.textContent = "Assistant is temporarily unavailable";
   }
 }
 checkVidaHealth();
 
-/* Vida AI chat */
-let vidaSessionId = localStorage.getItem("vidaSessionId") || null;
+/* VIDA AI CHAT */
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatMessages = document.getElementById("chatMessages");
 
-function addChatMessage(message, sender) {
+let sessionId = localStorage.getItem("vidaSessionId") || null;
+
+function addChatMessage(message, type) {
   const bubble = document.createElement("div");
-  bubble.className = "message " + sender;
+  bubble.className = "chat-msg " + type;
   bubble.textContent = message;
-  $("chatMessages").appendChild(bubble);
-  $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
-  return bubble;
+  chatMessages.appendChild(bubble);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-$("chatForm").addEventListener("submit", async (event) => {
+chatForm.addEventListener("submit", async event => {
   event.preventDefault();
-  const input = $("chatInput");
-  const text = input.value.trim();
-  if (!text) return;
 
-  addChatMessage(text, "user");
-  input.value = "";
-  $("sendBtn").disabled = true;
-  $("sendBtn").textContent = "...";
-  const typing = addChatMessage("Vida is thinking...", "bot");
+  const message = chatInput.value.trim();
+  if (!message) return;
+
+  addChatMessage(message, "user-msg");
+  chatInput.value = "";
+
+  const sendButton = chatForm.querySelector("button");
+  sendButton.disabled = true;
+  sendButton.textContent = "Sending...";
 
   try {
-    const response = await fetch(API.chat, {
+    const result = await apiRequest("/api/vida/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        sessionId: vidaSessionId,
-        message: text
+        sessionId: sessionId,
+        message: message
       })
     });
 
-    const data = await readResponse(response);
-    if (!response.ok) {
-      throw new Error(data?.message || data?.error || "Chat request failed (" + response.status + ")");
+    if (result.sessionId) {
+      sessionId = result.sessionId;
+      localStorage.setItem("vidaSessionId", sessionId);
     }
 
-    typing.remove();
-
-    if (data.sessionId) {
-      vidaSessionId = data.sessionId;
-      localStorage.setItem("vidaSessionId", vidaSessionId);
-    }
-
-    addChatMessage(data.answer || "I couldn't prepare a response. Please try again.", "bot");
-  } catch (error) {
-    typing.textContent = "Sorry, I couldn't connect to Vida right now. Please try again in a moment.";
-    console.error("Vida chat error:", error);
-  } finally {
-    $("sendBtn").disabled = false;
-    $("sendBtn").textContent = "Send";
-    input.focus();
-  }
-});
-
-/* Visitor registration */
-async function registerVisitor(details) {
-  const response = await fetch(API.visitors, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      name: details.name,
-      email: details.email,
-      linkedInUrl: details.linkedInUrl || ""
-    })
-  });
-
-  const data = await readResponse(response);
-  if (!response.ok) {
-    throw new Error(data?.message || data?.error || "Visitor registration failed (" + response.status + ")");
-  }
-  if (!data || !data.id) {
-    throw new Error("Visitor was submitted, but the server did not return a visitor ID.");
-  }
-  localStorage.setItem("vidaVisitorId", String(data.id));
-  return data;
-}
-
-$("visitorForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const button = form.querySelector("button");
-  const details = Object.fromEntries(new FormData(form).entries());
-
-  button.disabled = true;
-  button.textContent = "Registering...";
-  showMessage("visitorMessage", "Submitting your details...");
-
-  try {
-    const data = await registerVisitor(details);
-    showMessage("visitorMessage", "Your visit has been registered successfully.", "success");
-    form.reset();
-  } catch (error) {
-    showMessage("visitorMessage", error.message, "error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "Register Visit";
-  }
-});
-
-/* Contact form */
-$("contactForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const button = form.querySelector("button");
-  const details = Object.fromEntries(new FormData(form).entries());
-
-  button.disabled = true;
-  button.textContent = "Submitting...";
-  showMessage("contactMessage", "Sending your message...");
-
-  try {
-    const response = await fetch(API.contact, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(details)
-    });
-    const data = await readResponse(response);
-    if (!response.ok || data?.success === false) {
-      throw new Error(data?.message || data?.error || "Could not submit your message.");
-    }
-    showMessage("contactMessage", data?.message || "Your message has been submitted successfully.", "success");
-    form.reset();
-  } catch (error) {
-    showMessage("contactMessage", error.message, "error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "Submit Message";
-  }
-});
-
-/* Private access: register visitor first, then create access request */
-$("accessForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const button = form.querySelector("button");
-  const details = Object.fromEntries(new FormData(form).entries());
-
-  button.disabled = true;
-  button.textContent = "Submitting...";
-  showMessage("accessMessage", "Registering your details and submitting the request...");
-
-  try {
-    const visitor = await registerVisitor({
-      name: details.name,
-      email: details.email,
-      linkedInUrl: details.linkedInUrl
-    });
-
-    const response = await fetch(API.access, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        visitorId: visitor.id,
-        reason: details.reason
-      })
-    });
-
-    const data = await readResponse(response);
-    if (!response.ok || data?.success === false) {
-      throw new Error(data?.message || data?.error || "Could not submit the access request.");
-    }
-
-    showMessage(
-      "accessMessage",
-      data?.message || "Your private access request has been submitted. Status: PENDING. The portfolio owner will review it.",
-      "success"
+    addChatMessage(
+      result.answer || result.message || "I could not prepare a response.",
+      "bot-msg"
     );
-    form.reset();
   } catch (error) {
-    showMessage("accessMessage", error.message, "error");
+    addChatMessage(
+      "Sorry, Vida is not available right now. Please try again later.",
+      "bot-msg"
+    );
   } finally {
-    button.disabled = false;
-    button.textContent = "Submit Access Request";
+    sendButton.disabled = false;
+    sendButton.textContent = "Send";
+    chatInput.focus();
+  }
+});
+
+/* CONTACT FORM */
+const contactForm = document.getElementById("contactForm");
+const contactStatus = document.getElementById("contactStatus");
+
+contactForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  contactStatus.textContent = "Submitting...";
+
+  const payload = {
+    name: document.getElementById("contactName").value.trim(),
+    email: document.getElementById("contactEmail").value.trim(),
+    message: document.getElementById("contactMessage").value.trim()
+  };
+
+  try {
+    const result = await apiRequest("/api/contact", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    contactStatus.textContent =
+      result.message || "Your message has been submitted successfully.";
+    contactForm.reset();
+  } catch (error) {
+    contactStatus.textContent =
+      error.message || "Could not submit your message. Please try again.";
+  }
+});
+
+/* VISITOR REGISTRATION */
+const visitorForm = document.getElementById("visitorForm");
+const visitorStatus = document.getElementById("visitorStatus");
+
+visitorForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  visitorStatus.textContent = "Registering...";
+
+  const payload = {
+    name: document.getElementById("visitorName").value.trim(),
+    email: document.getElementById("visitorEmail").value.trim(),
+    linkedInUrl: document.getElementById("visitorLinkedin").value.trim()
+  };
+
+  try {
+    await apiRequest("/api/visitors", {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    visitorStatus.textContent = "Your visit has been registered successfully.";
+    visitorForm.reset();
+  } catch (error) {
+    visitorStatus.textContent =
+      error.message || "Registration failed. Please try again.";
+  }
+});
+
+/* PRIVATE ACCESS REQUEST
+   1. Register visitor.
+   2. Use returned visitor ID to submit access request.
+*/
+const accessForm = document.getElementById("accessForm");
+const accessStatus = document.getElementById("accessStatus");
+
+accessForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  accessStatus.textContent = "Submitting your request...";
+
+  const visitorPayload = {
+    name: document.getElementById("accessName").value.trim(),
+    email: document.getElementById("accessEmail").value.trim(),
+    linkedInUrl: document.getElementById("accessLinkedin").value.trim()
+  };
+
+  const reason = document.getElementById("accessReason").value.trim();
+
+  try {
+    const visitorResult = await apiRequest("/api/visitors", {
+      method: "POST",
+      body: JSON.stringify(visitorPayload)
+    });
+
+    const visitorId =
+      visitorResult.id ??
+      visitorResult.visitorId ??
+      visitorResult.data?.id;
+
+    if (!visitorId) {
+      throw new Error(
+        "Visitor was registered, but the server did not return a visitor ID."
+      );
+    }
+
+    const requestResult = await apiRequest("/api/access-requests", {
+      method: "POST",
+      body: JSON.stringify({
+        visitorId: visitorId,
+        reason: reason
+      })
+    });
+
+    accessStatus.textContent =
+      (requestResult.message || "Your private access request has been submitted.") +
+      " Status: " + (requestResult.status || "PENDING") + ".";
+
+    accessForm.reset();
+  } catch (error) {
+    accessStatus.textContent =
+      error.message || "Could not submit the access request. Please try again.";
   }
 });
 </script>
+
 </body>
 </html>
