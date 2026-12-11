@@ -663,7 +663,8 @@ const privatePortfolio = $("privatePortfolio");
 const adminPage = $("adminPage");
 
 let currentVisitorId = localStorage.getItem("vidaVisitorId");
-let chatSessionId = localStorage.getItem("vidaChatSessionId");
+let chatSessionId = null;
+localStorage.removeItem("vidaChatSessionId");
 
 document.querySelectorAll("#year,.year").forEach(el => {
   el.textContent = new Date().getFullYear();
@@ -826,33 +827,35 @@ $("accessForm").addEventListener("submit",async(event)=>{
 
 /* VIDA AI CHAT SESSION CREATION */
 
-async function createChatSession(){
+function isValidSessionId(id) {
+  return typeof id === "string" &&
+    /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id);
+}
+
+async function createChatSession() {
   const requestBody = currentVisitorId
-    ? {visitorId:Number(currentVisitorId)}
+    ? { visitorId: Number(currentVisitorId) }
     : {};
 
-  const result = await apiRequest("/api/chat-sessions",{
-    method:"POST",
-    body:JSON.stringify(requestBody)
+  const result = await apiRequest("/api/chat-sessions", {
+    method: "POST",
+    body: JSON.stringify(requestBody)
   });
 
-  if(!result.sessionId){
-    throw new Error("Chat session ID was not returned by the server.");
+  if (!isValidSessionId(result.sessionId)) {
+    throw new Error("Server returned an invalid chat session ID.");
   }
 
   chatSessionId = result.sessionId;
+  localStorage.setItem("vidaChatSessionId", chatSessionId);
 
-  localStorage.setItem("vidaChatSessionId",chatSessionId);
+  console.log("New Vida chat session created:", chatSessionId);
 
   return chatSessionId;
 }
 
-async function ensureChatSession(){
-  if(
-    chatSessionId &&
-    chatSessionId !== "null" &&
-    chatSessionId !== "undefined"
-  ){
+async function ensureChatSession() {
+  if (isValidSessionId(chatSessionId)) {
     return chatSessionId;
   }
 
@@ -1354,4 +1357,4 @@ window.addEventListener("hashchange",()=>{
 });
 </script>
 </body>
-</html>
+      </html>
