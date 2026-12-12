@@ -243,8 +243,6 @@ textarea{min-height:105px;resize:vertical}
 </style>
 </head>
 <body>
-
-<!-- PUBLIC LANDING PAGE -->
 <div id="publicPage">
   <header class="hero">
     <div class="hero-decoration one"></div>
@@ -270,7 +268,6 @@ textarea{min-height:105px;resize:vertical}
       <p class="hero-note">A little creativity, curiosity and technology.</p>
     </div>
   </header>
-
   <nav class="nav">
     <div class="container nav-inner">
       <div class="brand">Nibedita Mahanta</div>
@@ -281,7 +278,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </nav>
-
   <section class="section" id="welcome">
     <div class="container">
       <div class="basic-panel basic-grid">
@@ -307,7 +303,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </section>
-
   <section class="section" id="vida" style="background:#fbf8fc">
     <div class="container">
       <div class="form-card">
@@ -333,7 +328,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </section>
-
   <section class="section" id="visitor">
     <div class="container">
       <div class="form-card card">
@@ -343,7 +337,6 @@ textarea{min-height:105px;resize:vertical}
           Register your details and tell me why you would like to view
           the complete portfolio. Access is subject to admin approval.
         </p>
-
         <form id="accessForm">
           <div class="form-grid">
             <label>Your name
@@ -365,7 +358,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </section>
-
   <footer class="footer">
     <div class="container" style="display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap">
       <span>© <span id="year"></span> Nibedita Mahanta</span>
@@ -373,8 +365,6 @@ textarea{min-height:105px;resize:vertical}
     </div>
   </footer>
 </div>
-
-<!-- PRIVATE PORTFOLIO: ONLY SHOWN AFTER BACKEND VERIFICATION -->
 <div id="privatePortfolio" class="hidden">
   <nav class="nav">
     <div class="container nav-inner">
@@ -387,7 +377,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </nav>
-
   <header class="hero" style="min-height:55vh">
     <div class="hero-decoration one"></div>
     <div class="hero-decoration two"></div>
@@ -397,7 +386,6 @@ textarea{min-height:105px;resize:vertical}
       <p class="hero-description">Thank you for taking the time to explore my work.</p>
     </div>
   </header>
-
   <section class="portfolio-section" id="privateAbout">
     <div class="container">
       <p class="eyebrow">A little about me</p>
@@ -416,7 +404,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </section>
-
   <section class="portfolio-section" id="privateSkills">
     <div class="container">
       <p class="eyebrow">Technology playground</p>
@@ -440,7 +427,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </section>
-
   <section class="portfolio-section" id="privateEducation">
     <div class="container">
       <p class="eyebrow">Learning journey</p>
@@ -465,7 +451,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </section>
-
   <section class="portfolio-section" id="privateProjects">
     <div class="container">
       <p class="eyebrow">Things I've been building</p>
@@ -498,7 +483,6 @@ textarea{min-height:105px;resize:vertical}
             <p class="project-link-note">The project link will be added shortly.</p>
           </div>
         </article>
-
         <article class="card project-card">
           <div class="project-visual visual-fashion">
             <div class="mock-window">
@@ -529,7 +513,6 @@ textarea{min-height:105px;resize:vertical}
             <p class="project-link-note">The project link will be added shortly.</p>
           </div>
         </article>
-
         <article class="card project-card">
           <div class="project-visual visual-security">
             <div class="mock-window">
@@ -558,7 +541,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </section>
-
   <section class="portfolio-section" id="privateCertificates">
     <div class="container">
       <p class="eyebrow">Learning and development</p>
@@ -571,7 +553,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </section>
-
   <section class="portfolio-section" id="privateCreative">
     <div class="container">
       <p class="eyebrow">Beyond technology</p>
@@ -587,7 +568,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
     </div>
   </section>
-
   <section class="portfolio-section" id="privateContact">
     <div class="container">
       <p class="eyebrow">Get in touch</p>
@@ -613,8 +593,6 @@ textarea{min-height:105px;resize:vertical}
   </section>
   <footer class="footer"><div class="container">© <span class="year"></span> Nibedita Mahanta</div></footer>
 </div>
-
-<!-- ADMIN AREA -->
 <div id="adminPage" class="admin-area hidden">
   <div class="container">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap">
@@ -624,7 +602,6 @@ textarea{min-height:105px;resize:vertical}
       </div>
       <button class="btn secondary" id="backToSite" type="button">Back to website</button>
     </div>
-
     <div class="card admin-card" id="adminLoginCard">
       <h2>Admin login</h2>
       <p class="muted small" style="margin:8px 0 18px">Sign in to review private portfolio access requests.</p>
@@ -635,7 +612,6 @@ textarea{min-height:105px;resize:vertical}
         <div id="adminLoginStatus" aria-live="polite"></div>
       </form>
     </div>
-
     <div class="card admin-card hidden" id="adminDashboard">
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
         <div><h2>Access requests</h2><p class="muted small">Review visitors requesting private portfolio access.</p></div>
@@ -649,38 +625,27 @@ textarea{min-height:105px;resize:vertical}
     </div>
   </div>
 </div>
-
 <script>
-/* -------------------------------------------------------
-   VIDA PORTFOLIO FRONTEND
-------------------------------------------------------- */
-
-const API_BASE = "https://improved-space-potato-vxj4rvq94rxcxjxq-8080.app.github.dev";
+const API_BASE = "https://improved-space-potato-wqjrvq86rxcxjqq-8080.app.github.dev";
 const $ = (id) => document.getElementById(id);
-
 const publicPage = $("publicPage");
 const privatePortfolio = $("privatePortfolio");
 const adminPage = $("adminPage");
-
 let currentVisitorId = localStorage.getItem("vidaVisitorId");
 let chatSessionId = null;
 localStorage.removeItem("vidaChatSessionId");
-
 document.querySelectorAll("#year,.year").forEach(el => {
   el.textContent = new Date().getFullYear();
 });
-
 function showStatus(element, message, type=""){
   element.className = "status " + type;
   element.textContent = message;
   element.classList.remove("hidden");
 }
-
 function clearStatus(element){
   element.textContent = "";
   element.className = "";
 }
-
 async function apiRequest(path, options={}){
   const response = await fetch(API_BASE + path, {
     ...options,
@@ -690,16 +655,13 @@ async function apiRequest(path, options={}){
       ...(options.headers || {})
     }
   });
-
   const raw = await response.text();
   let data = {};
-
   try{
     data = raw ? JSON.parse(raw) : {};
   }catch{
     data = {message:raw};
   }
-
   if(!response.ok){
     throw new Error(
       data.message ||
@@ -708,93 +670,70 @@ async function apiRequest(path, options={}){
       `Request failed (${response.status})`
     );
   }
-
   return data;
 }
-
-/* PUBLIC / PRIVATE PAGE VISIBILITY */
-
 function showPublic(){
   publicPage.classList.remove("hidden");
   privatePortfolio.classList.add("hidden");
   adminPage.classList.add("hidden");
 }
-
 function showPrivate(){
   publicPage.classList.add("hidden");
   privatePortfolio.classList.remove("hidden");
   adminPage.classList.add("hidden");
 }
-
 function showAdmin(){
   publicPage.classList.add("hidden");
   privatePortfolio.classList.add("hidden");
   adminPage.classList.remove("hidden");
 }
-
 async function verifyVisitorAccess(){
   if(!currentVisitorId) return false;
-
   try{
     const result = await apiRequest(
       `/api/access/verify/${encodeURIComponent(currentVisitorId)}`
     );
-
     if(result.hasAccess === true){
       showPrivate();
       return true;
     }
-
     localStorage.removeItem("vidaVisitorId");
     currentVisitorId = null;
     return false;
-
   }catch(error){
     console.warn("Access verification could not be completed:",error);
     return false;
   }
 }
-
-/* VISITOR REGISTRATION THEN ACCESS REQUEST */
-
 $("accessForm").addEventListener("submit",async(event)=>{
   event.preventDefault();
-
   const submit = $("accessSubmit");
   const status = $("accessStatus");
-
   clearStatus(status);
   submit.disabled = true;
   submit.textContent = "Submitting...";
-
   const visitor = {
     name:$("visitorName").value.trim(),
     email:$("visitorEmail").value.trim(),
     linkedinUrl:$("visitorLinkedin").value.trim()
   };
-
   const reason = $("accessReason").value.trim();
-
   try{
     const visitorResult = await apiRequest("/api/visitors",{
       method:"POST",
       body:JSON.stringify(visitor)
     });
-
     const visitorId =
       visitorResult.id ??
       visitorResult.visitorId ??
       visitorResult.data?.id;
-
     if(!visitorId){
       throw new Error(
         "The server did not return a visitor ID. Please contact the portfolio administrator."
       );
     }
-
     localStorage.setItem("vidaVisitorId",String(visitorId));
     currentVisitorId = String(visitorId);
-
     const requestResult = await apiRequest("/api/access-requests",{
       method:"POST",
       body:JSON.stringify({
@@ -802,86 +741,62 @@ $("accessForm").addEventListener("submit",async(event)=>{
         reason
       })
     });
-
     showStatus(
       status,
       requestResult.message ||
       "Your access request has been submitted. It is waiting for admin approval.",
       "success"
     );
-
     $("accessForm").reset();
-
   }catch(error){
     showStatus(
       status,
       error.message || "Unable to submit your request. Please try again.",
       "error"
     );
-
   }finally{
     submit.disabled = false;
     submit.textContent = "Submit access request";
   }
 });
-
-/* VIDA AI CHAT SESSION CREATION */
-
 function isValidSessionId(id) {
   return typeof id === "string" &&
     /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id);
 }
-
 async function createChatSession() {
   const requestBody = currentVisitorId
     ? { visitorId: Number(currentVisitorId) }
     : {};
-
   const result = await apiRequest("/api/chat-sessions", {
     method: "POST",
     body: JSON.stringify(requestBody)
   });
-
   if (!isValidSessionId(result.sessionId)) {
     throw new Error("Server returned an invalid chat session ID.");
   }
-
   chatSessionId = result.sessionId;
   localStorage.setItem("vidaChatSessionId", chatSessionId);
-
   console.log("New Vida chat session created:", chatSessionId);
-
   return chatSessionId;
 }
-
 async function ensureChatSession() {
   if (isValidSessionId(chatSessionId)) {
     return chatSessionId;
   }
-
   chatSessionId = null;
   localStorage.removeItem("vidaChatSessionId");
-
   return await createChatSession();
 }
-
-/* VIDA CHAT MESSAGE */
-
 function addChatMessage(message,role){
   const item = document.createElement("div");
-
   item.className = "chat-message " + role;
   item.textContent = message;
-
   $("chatMessages").appendChild(item);
-
   $("chatMessages").scrollTop =
     $("chatMessages").scrollHeight;
 }
-
 async function sendVidaMessage(message){
   let activeSessionId = await ensureChatSession();
-
   try{
     return await apiRequest("/api/vida/chat",{
       method:"POST",
@@ -890,20 +805,13 @@ async function sendVidaMessage(message){
         message
       })
     });
-
   }catch(error){
-
-    /* Recover only when the backend reports a missing session. */
-
     if(!/session not found/i.test(error.message)){
       throw error;
     }
-
     chatSessionId = null;
     localStorage.removeItem("vidaChatSessionId");
-
     activeSessionId = await createChatSession();
-
     return await apiRequest("/api/vida/chat",{
       method:"POST",
       body:JSON.stringify({
@@ -913,66 +821,47 @@ async function sendVidaMessage(message){
     });
   }
 }
-
 $("chatForm").addEventListener("submit",async(event)=>{
   event.preventDefault();
-
   const input = $("chatInput");
   const button = $("chatSend");
-
   const message = input.value.trim();
-
   if(!message) return;
-
   addChatMessage(message,"user");
-
   input.value = "";
   button.disabled = true;
-
   try{
     const result = await sendVidaMessage(message);
-
     if(result.sessionId){
       chatSessionId = result.sessionId;
-
       localStorage.setItem(
         "vidaChatSessionId",
         chatSessionId
       );
     }
-
     addChatMessage(
       result.answer ||
       "Vida couldn't generate a response just now.",
       "bot"
     );
-
   }catch(error){
     addChatMessage(
       "I'm having trouble connecting right now. Please try again in a moment.",
       "bot"
     );
-
     console.error("Vida chat error:",error);
-
   }finally{
     button.disabled = false;
     input.focus();
   }
 });
-
-/* CONTACT FORM */
-
 $("contactForm").addEventListener("submit",async(event)=>{
   event.preventDefault();
-
   const form = event.currentTarget;
   const status = $("contactStatus");
   const button = form.querySelector("button[type=submit]");
-
   button.disabled = true;
   clearStatus(status);
-
   try{
     const result = await apiRequest("/api/contact",{
       method:"POST",
@@ -982,140 +871,101 @@ $("contactForm").addEventListener("submit",async(event)=>{
         message:$("contactMessage").value.trim()
       })
     });
-
     showStatus(
       status,
       result.message || "Your message has been submitted.",
       "success"
     );
-
     form.reset();
-
   }catch(error){
     showStatus(
       status,
       error.message || "Unable to send your message.",
       "error"
     );
-
   }finally{
     button.disabled = false;
   }
 });
-
-/* INTERACTIVE SKILL PILLS */
-
 document.querySelectorAll(".skill-pill").forEach(pill=>{
   let startX=0,startY=0,lastX=0,lastY=0,moved=false;
   let rotation=0;
-
   pill.addEventListener("pointerdown",(event)=>{
     event.preventDefault();
-
     pill.setPointerCapture(event.pointerId);
-
     startX=event.clientX;
     startY=event.clientY;
     lastX=event.clientX;
     lastY=event.clientY;
-
     moved=false;
     pill.classList.add("dragging");
   });
-
   pill.addEventListener("pointermove",(event)=>{
     if(!pill.hasPointerCapture(event.pointerId)) return;
-
     const dx=event.clientX-lastX;
     const dy=event.clientY-lastY;
-
     if(
       Math.abs(event.clientX-startX)+
       Math.abs(event.clientY-startY)>5
     ){
       moved=true;
     }
-
     if(event.shiftKey){
       rotation += dx*.8;
       pill.style.rotate=rotation+"deg";
-
     }else if(moved){
       const currentX=parseFloat(pill.dataset.x||"0");
       const currentY=parseFloat(pill.dataset.y||"0");
-
       pill.dataset.x=String(currentX+dx);
       pill.dataset.y=String(currentY+dy);
-
       pill.style.translate=
         `${currentX+dx}px ${currentY+dy}px`;
     }
-
     lastX=event.clientX;
     lastY=event.clientY;
   });
-
   pill.addEventListener("pointerup",(event)=>{
     if(pill.hasPointerCapture(event.pointerId)){
       pill.releasePointerCapture(event.pointerId);
     }
-
     pill.classList.remove("dragging");
-
     if(!moved){
       pill.classList.toggle("flipped");
     }
   });
-
   pill.addEventListener("pointercancel",()=>{
     pill.classList.remove("dragging");
   });
-
   pill.addEventListener("wheel",(event)=>{
     event.preventDefault();
-
     rotation += event.deltaY>0 ? 12 : -12;
-
     pill.style.rotate=rotation+"deg";
-
   },{passive:false});
 });
-
-/* ADMIN LOGIN AND REQUEST REVIEW */
-
 $("adminLink").addEventListener("click",(event)=>{
   event.preventDefault();
-
   location.hash="admin";
   showAdmin();
 });
-
 $("backToSite").addEventListener("click",()=>{
   location.hash="";
   showPublic();
 });
-
 function adminLoggedIn(){
   $("adminLoginCard").classList.add("hidden");
   $("adminDashboard").classList.remove("hidden");
-
   loadPendingRequests();
 }
-
 function adminLoggedOut(){
   $("adminLoginCard").classList.remove("hidden");
   $("adminDashboard").classList.add("hidden");
 }
-
 $("adminLoginForm").addEventListener("submit",async(event)=>{
   event.preventDefault();
-
   const status=$("adminLoginStatus");
   const button=event.currentTarget.querySelector("button");
-
   button.disabled=true;
   clearStatus(status);
-
   try{
     const result=await apiRequest("/api/admin/login",{
       method:"POST",
@@ -1124,81 +974,62 @@ $("adminLoginForm").addEventListener("submit",async(event)=>{
         password:$("adminPassword").value
       })
     });
-
     showStatus(
       status,
       result.message || "Admin login successful.",
       "success"
     );
-
     $("adminPassword").value="";
-
     adminLoggedIn();
-
   }catch(error){
     showStatus(
       status,
       error.message || "Admin login failed.",
       "error"
     );
-
   }finally{
     button.disabled=false;
   }
 });
-
 async function loadPendingRequests(){
   const list=$("requestList");
   const status=$("adminDashboardStatus");
-
   list.replaceChildren();
   clearStatus(status);
-
   try{
     const data=await apiRequest(
       "/api/admin/access-requests/pending"
     );
-
     const requests=Array.isArray(data)
       ? data
       : (data.requests || data.content || []);
-
     if(!requests.length){
       list.textContent="There are no pending access requests.";
       return;
     }
-
     requests.forEach(request=>{
       const row=document.createElement("div");
       row.className="request-row";
-
       const visitor=request.visitor || {};
-
       const title=document.createElement("h3");
       title.textContent=
         visitor.name || request.name || "Visitor";
-
       const details=document.createElement("p");
       details.className="small muted";
-
       details.textContent=[
         visitor.email || request.email || "",
         visitor.linkedInUrl || visitor.linkedinUrl || ""
       ].filter(Boolean).join(" · ");
-
       const reason=document.createElement("p");
       reason.style.marginTop="9px";
       reason.textContent=
         "Reason: "+(request.reason || "Not provided");
-
       const meta=document.createElement("p");
       meta.className="small muted";
       meta.textContent=
         `Request #${request.id} · Status: ${request.status || "PENDING"}`;
-
       const controls=document.createElement("div");
       controls.className="request-actions";
-
       const hours=document.createElement("input");
       hours.type="number";
       hours.min="1";
@@ -1210,17 +1041,14 @@ async function loadPendingRequests(){
       );
       hours.style.width="110px";
       hours.style.margin="0";
-
       const approve=document.createElement("button");
       approve.className="btn";
       approve.type="button";
       approve.textContent="Approve";
-
       const reject=document.createElement("button");
       reject.className="btn secondary";
       reject.type="button";
       reject.textContent="Reject";
-
       approve.addEventListener("click",()=>{
         reviewRequest(
           request.id,
@@ -1229,7 +1057,6 @@ async function loadPendingRequests(){
           row
         );
       });
-
       reject.addEventListener("click",()=>{
         reviewRequest(
           request.id,
@@ -1238,14 +1065,10 @@ async function loadPendingRequests(){
           row
         );
       });
-
       controls.append(hours,approve,reject);
-
       row.append(title,details,reason,meta,controls);
-
       list.appendChild(row);
     });
-
   }catch(error){
     showStatus(
       status,
@@ -1254,11 +1077,9 @@ async function loadPendingRequests(){
     );
   }
 }
-
 async function reviewRequest(id,decision,hours,row){
   if(decision==="APPROVE"){
     const value=Number(hours);
-
     if(
       !Number.isInteger(value) ||
       value<1 ||
@@ -1268,27 +1089,22 @@ async function reviewRequest(id,decision,hours,row){
       return;
     }
   }
-
   try{
     const params=new URLSearchParams({
       decision:decision,
       accessHours:String(hours || 24)
     });
-
     const result=await apiRequest(
       `/api/admin/access-requests/${encodeURIComponent(id)}/review?${params.toString()}`,
       {method:"PUT"}
     );
-
     row.remove();
-
     showStatus(
       $("adminDashboardStatus"),
       result.message ||
       `Request ${decision.toLowerCase()}d successfully.`,
       "success"
     );
-
   }catch(error){
     showStatus(
       $("adminDashboardStatus"),
@@ -1297,12 +1113,10 @@ async function reviewRequest(id,decision,hours,row){
     );
   }
 }
-
 $("refreshRequests").addEventListener(
   "click",
   loadPendingRequests
 );
-
 async function logoutAdmin(){
   try{
     await apiRequest("/api/admin/logout",{
@@ -1311,36 +1125,26 @@ async function logoutAdmin(){
   }catch(error){
     console.warn("Admin logout response:",error);
   }
-
   adminLoggedOut();
-
   showStatus(
     $("adminLoginStatus"),
     "You have been logged out.",
     "success"
   );
 }
-
 $("adminLogout").addEventListener(
   "click",
   logoutAdmin
 );
-
 $("visitorLogout").addEventListener("click",()=>{
   localStorage.removeItem("vidaVisitorId");
-
   currentVisitorId=null;
-
   showPublic();
-
   window.scrollTo({
     top:0,
     behavior:"smooth"
   });
 });
-
-/* INITIAL ROUTING */
-
 (async()=>{
   if(location.hash==="#admin"){
     showAdmin();
@@ -1349,7 +1153,6 @@ $("visitorLogout").addEventListener("click",()=>{
     await verifyVisitorAccess();
   }
 })();
-
 window.addEventListener("hashchange",()=>{
   if(location.hash==="#admin"){
     showAdmin();
@@ -1357,4 +1160,4 @@ window.addEventListener("hashchange",()=>{
 });
 </script>
 </body>
-      </html>
+</html>
