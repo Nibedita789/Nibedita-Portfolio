@@ -8,7 +8,6 @@ import {
 } from "react-router-dom";
 import { PublicPage } from "../pages/PublicPage";
 import { PrivatePage } from "../pages/PrivatePage";
-import { AdminPage } from "../pages/AdminPage";
 import { AdminLogin } from "../components/admin/AdminLogin";
 import { AdminLayout } from "../components/admin/AdminLayout";
 import { AdminGuard } from "../components/admin/AdminGuard";

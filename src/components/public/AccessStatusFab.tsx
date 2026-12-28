@@ -7,7 +7,6 @@ export const AccessStatusFab: React.FC<AccessStatusFabProps> = ({
   checking,
   message,
   onCheckAccess,
-  onClearVisitor,
 }) => {
   const [dismissedMsg, setDismissedMsg] = useState(false);
 
